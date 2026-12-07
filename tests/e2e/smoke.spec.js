@@ -142,62 +142,97 @@ test.describe("mobile menu", () => {
 });
 
 test.describe("product presentation", () => {
-  test("shows ProductStory and keeps the project-directory card retired", async ({
+  test("browses authentic app screens with accessible carousel controls", async ({
     page,
   }) => {
     await page.goto("/");
-
+    const story = page.getByRole("region", {
+      name: "What you can do with Awy",
+    });
+    const picker = story.getByRole("group", { name: "Choose an Awy feature" });
+    await expect(story).toHaveAttribute("aria-roledescription", "carousel");
     await expect(
-      page.getByRole("heading", { name: "Here’s what connection looks like." }),
-    ).toBeVisible();
+      story.getByRole("button", { name: "Previous Awy feature" }),
+    ).toBeDisabled();
+    const screens = [
+      { label: "Home", path: "home", kicker: "01 / HOME" },
+      { label: "Spaces", path: "spaces", kicker: "02 / LOUNGES" },
+      { label: "Strings", path: "strings", kicker: "03 / STRINGS" },
+      { label: "Canvas", path: "canvas", kicker: "04 / CANVAS" },
+    ];
+    for (const screen of screens) {
+      const choice = picker.getByRole("button", {
+        name: screen.label,
+        exact: true,
+      });
+      await choice.press("Enter");
+      await expect(choice).toHaveAttribute("aria-pressed", "true");
+      await expect(
+        story.getByText(screen.kicker, { exact: true }),
+      ).toBeVisible();
+      const image = story.locator("article:not([hidden]) img");
+      await expect(image).toHaveCount(1);
+      await expect(image).toHaveAttribute(
+        "src",
+        new RegExp(`${screen.path}-840\\.webp$`),
+      );
+      await expect(image).toBeVisible();
+      await expect
+        .poll(() =>
+          image.evaluate((node) => node.complete && node.naturalWidth > 0),
+        )
+        .toBe(true);
+    }
     await expect(
-      page.getByRole("region", { name: "What you can do with Awy" }),
-    ).toBeVisible();
+      story.getByRole("button", { name: "Next Awy feature" }),
+    ).toBeDisabled();
+    await story.getByRole("button", { name: "Previous Awy feature" }).click();
     await expect(
-      page.getByRole("heading", {
-        name: "A place for what brings you together.",
-      }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("heading", { name: "Your starting point in Awy." }),
-    ).toBeVisible();
-    await expect(page.getByText("03 / STRINGS")).toBeVisible();
-    await expect(
-      page.locator(".product-story article").nth(2).getByRole("img", {
-        name: "Awy Strings list on iPhone Air with a recent private conversation and New String button",
-      }),
-    ).toBeVisible();
-    await expect(page.getByText("01 / HOME")).toBeVisible();
-    await expect(page.getByText("03 / HOME")).toHaveCount(0);
-    await expect(
-      page.locator(".story-kicker", { hasText: "LIVE PRESENCE" }),
-    ).toHaveCount(0);
-    await expect(
-      page.locator(".product-story").getByRole("img", {
-        name: "Awy Home on iPhone Air with profile, Connections, Statistics, Profile Studio, Notification Hub and a separate Canvas surface",
-      }),
-    ).toBeVisible();
-    await expect(
-      page.getByRole("img", {
-        name: "Awy Canvas on iPhone Air beneath the Notification Hub, with an Express Yourself composer and management menu",
-      }),
-    ).toBeVisible();
-    await expect(page.locator(".product-story .device-capture")).toHaveCount(0);
-    await expect(page.locator(".product-story .device-frame")).toHaveCount(4);
-    await expect(
-      page.getByRole("img", {
-        name: "Awy Spaces on iPhone Air with Lounges and Ripple cards, plus Challenges and Events marked Planned",
-      }),
-    ).toBeVisible();
-    await expect(page.locator('img[src*="lounges-"]')).toHaveCount(0);
-    await expect(page.locator('img[src*="strings-"]')).toHaveCount(1);
-    await expect(page.locator(".story-chapter--text")).toHaveCount(0);
-
+      picker.getByRole("button", { name: "Strings", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#hero-screen img")).toHaveAttribute(
+      "src",
+      /home-840\.webp$/,
+    );
+    await expect(story.locator(".device-capture")).toHaveCount(0);
+    await expect(story.locator(".device-frame")).toHaveCount(4);
     await expect(
       page.getByRole("button", { name: "View Awy project" }),
     ).toHaveCount(0);
-    await expect(page.getByText("Explore The App Preview")).toHaveCount(0);
     await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+
+  test("sets development expectations and preserves the brand line", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(page.locator(".visual-hero .brand-line")).toHaveText(
+      "Keep it Calm. Keep it Real.",
+    );
+    await expect(
+      page
+        .locator("footer")
+        .getByText("Keep it Calm. Keep it Real.", { exact: true }),
+    ).toBeVisible();
+    await expect(page.locator(".development-badge")).toHaveText(
+      "In development",
+    );
+    await expect(page.locator(".availability-note")).toHaveText(
+      "External beta isn’t available yet.",
+    );
+    await page
+      .locator("#questions summary")
+      .filter({ hasText: "Can I try Awy now?" })
+      .click();
+    await expect(
+      page.getByText(
+        /this does not provide immediate access or reserve a beta place/,
+      ),
+    ).toBeVisible();
+    await expect(page.locator('[name="description"]')).toHaveAttribute(
+      "content",
+      /Keep it Calm\. Keep it Real\./,
+    );
   });
 });
 
@@ -210,7 +245,7 @@ test.describe("consumer navigation", () => {
     await expect(nav.getByRole("link", { name: "Explore Awy" })).toBeVisible();
     await expect(nav.getByRole("link", { name: "Questions" })).toBeVisible();
     await expect(
-      nav.getByRole("link", { name: "Join the Waitlist" }),
+      nav.getByRole("link", { name: "Register interest" }),
     ).toBeVisible();
     await expect(nav.getByRole("link", { name: "Investors" })).toHaveCount(0);
 
@@ -219,7 +254,7 @@ test.describe("consumer navigation", () => {
       page.getByRole("heading", { name: "A Little More About Awy." }),
     ).toBeInViewport();
 
-    await nav.getByRole("link", { name: "Join the Waitlist" }).click();
+    await nav.getByRole("link", { name: "Register interest" }).click();
     await expect(
       page.getByRole("form", { name: "Waitlist inquiry" }),
     ).toBeInViewport();
@@ -234,7 +269,7 @@ test.describe("consumer navigation", () => {
     await expect(menu.getByRole("link", { name: "Explore Awy" })).toBeVisible();
     await expect(menu.getByRole("link", { name: "Questions" })).toBeVisible();
     await expect(
-      menu.getByRole("link", { name: "Join the Waitlist" }),
+      menu.getByRole("link", { name: "Register interest" }),
     ).toBeVisible();
 
     await menu.getByRole("link", { name: "Questions" }).click();
@@ -246,7 +281,7 @@ test.describe("consumer navigation", () => {
     await page.getByRole("button", { name: "Open menu" }).click();
     await page
       .getByRole("navigation", { name: "Mobile" })
-      .getByRole("link", { name: "Join the Waitlist" })
+      .getByRole("link", { name: "Register interest" })
       .click();
     await expect(
       page.getByRole("heading", { name: "Be Part Of What’s Next." }),
@@ -396,7 +431,7 @@ test("hero screen choices work with the keyboard and preserve waitlist navigatio
   );
   await page
     .locator(".visual-hero")
-    .getByRole("link", { name: "Join the Waitlist" })
+    .getByRole("link", { name: "Register interest" })
     .click();
   await expect(
     page.getByRole("form", { name: "Waitlist inquiry" }),

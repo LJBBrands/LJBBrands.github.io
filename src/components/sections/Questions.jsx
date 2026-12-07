@@ -4,12 +4,22 @@ const questions = [
   {
     question: "What is Awy?",
     answer:
-      "Awy is a social app for private conversations, shared-interest Lounges, live presence, and profiles you can make your own.",
+      "Awy is a social app in development for Connections, chronological content, conversations, shared-interest Lounges, and personal expression. Keep it Calm. Keep it Real.",
   },
   {
     question: "What can I explore on this page?",
     answer:
-      "Explore iPhone Air captures of Home, Spaces, Strings and Canvas. Use the preview selector to switch between Home, Canvas and Strings. Awy is being prepared for wider availability; these previews do not announce a public release. Exploring this page does not create an Awy account.",
+      "Browse authentic iPhone Air development previews of Home, Spaces, Strings and Canvas in the feature carousel. The hero also lets you switch between Home, Canvas and Strings. These previews do not announce a public release.",
+  },
+  {
+    question: "Can I try Awy now?",
+    answer:
+      "Awy is in development. An external beta is not available yet. You can register interest or request development updates; this does not provide immediate access or reserve a beta place.",
+  },
+  {
+    question: "How are connection and consent being designed?",
+    answer:
+      "Awy is being built around Connections and chronological content, with separate consent choices for messaging and personal spaces.",
   },
   {
     question: "Who is Awy for?",
@@ -36,7 +46,7 @@ export default function Questions({ theme }) {
         title="A Little More About Awy."
         titleId="questions-heading"
       />
-      <div className="divide-y divide-white/10 border-y border-white/10">
+      <div className="glass-panel questions-panel divide-y divide-white/10">
         {questions.map(({ question, answer }) => (
           <details key={question} className="group py-1">
             <summary className="flex min-h-[56px] cursor-pointer items-center justify-between gap-6 py-4 text-base font-medium text-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">

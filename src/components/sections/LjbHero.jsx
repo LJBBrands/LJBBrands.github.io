@@ -3,6 +3,7 @@ import ProductMedia from "../ProductMedia";
 import { getSlideHeroImage } from "../../data/awyProductMedia";
 import { getProjectById } from "../../data/projects";
 import { handleSectionClick } from "../../utils/scrollToSection";
+import { brandLine } from "../../data/awyContent";
 
 export default function LjbHero({ theme }) {
   const slides = getProjectById("awy").showcase.slides;
@@ -14,6 +15,7 @@ export default function LjbHero({ theme }) {
   return (
     <section id="top" className="visual-hero mx-auto max-w-6xl scroll-mt-24">
       <div className="visual-hero__intro">
+        <p className="development-badge">In development</p>
         <p className="story-kicker" style={{ color: theme.accent }}>
           A SOCIAL APP FOR CONNECTION
         </p>
@@ -25,8 +27,9 @@ export default function LjbHero({ theme }) {
           <span style={{ color: theme.accent }}>Your space.</span>
         </h1>
         <p className="visual-hero__description">
-          Private conversations, shared-interest Lounges, and live presence. Awy
-          brings your connections together in one place.
+          A calmer place for your Connections, conversations, and personal
+          expression. Awy is being built around chronological content and
+          separate consent choices for messaging and personal spaces.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
           <a
@@ -34,19 +37,18 @@ export default function LjbHero({ theme }) {
             onClick={handleSectionClick("get-involved")}
             className="story-cta"
           >
-            Join the Waitlist <span aria-hidden="true">↗</span>
+            Register interest
           </a>
           <a
             href="#projects"
             onClick={handleSectionClick("projects")}
             className="story-link"
           >
-            Explore Awy <span aria-hidden="true">↓</span>
+            Explore Awy
           </a>
         </div>
-        <p className="mt-6 text-sm text-white/60">
-          More presence. Less pressure.
-        </p>
+        <p className="brand-line">{brandLine}</p>
+        <p className="availability-note">External beta isn’t available yet.</p>
       </div>
       <div className="visual-hero__product">
         <div id="hero-screen" className="visual-hero__phone" aria-live="polite">

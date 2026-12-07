@@ -4,12 +4,18 @@ import { contactMailto } from "./contact";
 const projectAsset = (projectId, fileName) =>
   `${import.meta.env.BASE_URL}projects/${projectId}/${fileName}`;
 
-const airShot = (name, label, alt, group) => ({
-  src: projectAsset("awy", `iphone-air-2026-10/${name}-840.webp`),
+const airShot = (
+  name,
+  label,
+  alt,
+  group,
+  captureDirectory = "iphone-air-2026-10",
+) => ({
+  src: projectAsset("awy", `${captureDirectory}/${name}-840.webp`),
   srcSet: [420, 840]
     .map(
       (width) =>
-        `${projectAsset("awy", `iphone-air-2026-10/${name}-${width}.webp`)} ${width}w`,
+        `${projectAsset("awy", `${captureDirectory}/${name}-${width}.webp`)} ${width}w`,
     )
     .join(", "),
   sizes: "(max-width: 405px) 74vw, 310px",
@@ -34,9 +40,9 @@ export const projects = [
     group: "app",
     category: "Technology / Social Platform",
     preview:
-      "A social app for private conversations, shared-interest Lounges, live presence, and profiles you can make your own.",
+      "A social app in development for Connections, chronological content, conversations, and personal expression.",
     description:
-      "Awy is a social app for connection — private Strings, interest-based Lounges, live presence, and a profile you can make your own.",
+      "Awy is being built around Connections, chronological content, private Strings, interest-based Lounges, and separate consent choices for messaging and personal spaces.",
     summary:
       "Explore Awy’s Home, Canvas, private Strings and shared-interest Lounges as the app takes shape.",
     status: null,
@@ -83,8 +89,9 @@ export const projects = [
           image: airShot(
             "home",
             "Home — Your Space",
-            "Awy Home on iPhone Air with profile, Connections, Statistics, Profile Studio, Notification Hub and a separate Canvas surface",
+            "Awy Home on iPhone Air with profile, Connections, Statistics, Profile Studio, Notification Hub and the Express Yourself composer",
             "Home",
+            "iphone-air-2026-12",
           ),
         },
         {
@@ -149,5 +156,5 @@ export function getAppProjects() {
 export const navItems = [
   { label: "Explore Awy", href: "#projects" },
   { label: "Questions", href: "#questions" },
-  { label: "Join the Waitlist", href: "#get-involved" },
+  { label: "Register interest", href: "#get-involved" },
 ];
