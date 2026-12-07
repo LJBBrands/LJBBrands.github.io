@@ -11,10 +11,24 @@ export default function Projects({ theme }) {
         theme={theme}
         kicker="Explore Awy"
         title="Here’s what connection looks like."
-        description="Take a closer look at the spaces, conversations, and choices inside Awy."
+        description="Browse real app screens and the spaces we’re building for connection."
       />
 
       <ProductStory theme={theme} />
+      <div className="product-principles" aria-label="The Awy direction">
+        <div>
+          <h3>Real Connections</h3>
+          <p>A social experience built around the people you choose.</p>
+        </div>
+        <div>
+          <h3>Chronological by design</h3>
+          <p>Content in time order, with a calmer rhythm.</p>
+        </div>
+        <div>
+          <h3>Your consent. Your choice.</h3>
+          <p>Separate choices for messaging and personal spaces.</p>
+        </div>
+      </div>
     </section>
   );
 }

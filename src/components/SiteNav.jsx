@@ -78,18 +78,11 @@ export default function SiteNav({ theme }) {
 
   return (
     <header
-      className={`site-header fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || open ? "backdrop-blur-2xl" : ""
+      className={`site-header fixed inset-x-0 top-0 z-50 ${
+        scrolled || open ? "site-header--active" : ""
       }`}
-      style={{
-        backgroundColor: scrolled || open ? "rgba(0,0,0,0.78)" : "transparent",
-        borderBottom:
-          scrolled || open
-            ? `1px solid ${theme.cardBorder}`
-            : "1px solid transparent",
-      }}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8 lg:px-10">
+      <div className="glass-panel site-header__bar mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-6">
         <a
           href="#top"
           onClick={onNavClick("#top")}

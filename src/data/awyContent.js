@@ -1,8 +1,10 @@
+export const brandLine = "Keep it Calm. Keep it Real.";
+
 export const faqItems = [
   {
     question: "What is Awy?",
     answer:
-      "Awy is a social app for private conversations, shared-interest Lounges, live presence, and profiles you can make your own.",
+      "Awy is a social app in development, built around Connections, chronological content, personal expression, and clear consent choices.",
   },
   {
     question: "How is Awy different from a regular social app?",
@@ -32,7 +34,7 @@ export const faqItems = [
   {
     question: "Is Awy public yet?",
     answer:
-      "Awy is currently being prepared for wider availability. Join the waitlist for product notes, release timing, and next-step availability.",
+      "Awy is in development. An external beta is not available yet. You can register your interest or request development updates; neither provides immediate access.",
   },
   {
     question: "Does Awy replace messaging apps?",

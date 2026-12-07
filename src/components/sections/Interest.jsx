@@ -51,9 +51,9 @@ export default function Interest({ theme }) {
         kicker="Get Involved"
         title="Be Part Of What’s Next."
         titleId="interest-heading"
-        description="Interested in using Awy, hearing updates, or supporting its development? Choose the conversation you want to start."
+        description="Awy is in development. Register your interest, request updates, or start a conversation about supporting what comes next."
       />
-      <div className="rounded-[1.75rem] border border-white/15 bg-white/[0.03] p-5 sm:p-8">
+      <div className="glass-panel interest-panel p-5 sm:p-8">
         <fieldset disabled={status === "sending"}>
           <legend className="mb-3 text-base font-medium">
             I’m interested in
@@ -92,8 +92,8 @@ export default function Interest({ theme }) {
             >
               Your details are sent to Awy through Formspree and stored for us
               to manage your request. Update emails are optional unless you
-              choose Updates. Joining the waitlist does not create an Awy
-              account or guarantee access.
+              choose Updates. Registering interest does not create an Awy
+              account, reserve a beta place, or provide immediate access.
             </p>
             <a
               href="/privacy/"
