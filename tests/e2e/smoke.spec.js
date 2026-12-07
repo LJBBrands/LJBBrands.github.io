@@ -38,6 +38,28 @@ test.describe("homepage smoke", () => {
     });
   }
 
+  test("keeps the hero badge clear of fixed navigation with a top safe area", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    for (const safeTop of [0, 59]) {
+      await page.addStyleTag({
+        content: `:root { --safe-top: ${safeTop}px; }`,
+      });
+      const headerBottom = await page
+        .locator(".site-header")
+        .evaluate((node) => node.getBoundingClientRect().bottom);
+      const badgeTop = await page
+        .locator(".development-badge")
+        .evaluate((node) => node.getBoundingClientRect().top);
+      expect(
+        badgeTop,
+        `badge should clear navigation at a ${safeTop}px top safe area`,
+      ).toBeGreaterThanOrEqual(headerBottom + 16);
+    }
+  });
+
   test("includes safe-area CSS for the header, menu, and dialog", async ({
     page,
   }) => {

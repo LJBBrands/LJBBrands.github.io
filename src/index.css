@@ -1184,7 +1184,7 @@ summary::-webkit-details-marker {
   grid-template-columns: 1.1fr 1fr;
   align-items: center;
   gap: 3rem;
-  padding: 5rem 0 5rem;
+  padding: calc(5rem + var(--safe-top)) 0 5rem;
 }
 .visual-hero h1 {
   font-size: clamp(2.6rem, 4vw, 3.7rem);
@@ -1319,7 +1319,7 @@ summary::-webkit-details-marker {
   .visual-hero {
     grid-template-columns: 1fr;
     gap: 1.5rem;
-    padding: 5.5rem 0 4rem;
+    padding: calc(5.5rem + var(--safe-top)) 0 4rem;
   }
   .visual-hero__phone .device-frame--hero,
   .visual-hero__phone .device-capture--hero {
