@@ -75,8 +75,9 @@ export const projects = [
           image: airShot(
             "spaces",
             "Spaces — Find your community",
-            "Awy Spaces on iPhone Air with Lounges and Ripple cards, plus Challenges and Events marked Planned",
+            "Awy Spaces on iPhone Air with Live on Awy, Lounges and Ripple cards; Challenges and Events labeled Design Preview · Sample Data",
             "Community",
+            "iphone-air-2026-12",
           ),
         },
         {

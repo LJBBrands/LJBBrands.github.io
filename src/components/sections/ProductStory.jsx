@@ -20,7 +20,8 @@ const chapters = [
     title: "A place for what brings you together.",
     description:
       "Start in Spaces to discover Lounges around shared interests. Find a community where the conversation already has something in common.",
-    detail: "Challenges and Events shown in the preview are marked Planned.",
+    detail:
+      "Challenges and Events shown here are design previews with sample data.",
     link: "Find your people",
   },
   {
