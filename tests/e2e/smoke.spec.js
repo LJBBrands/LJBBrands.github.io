@@ -164,6 +164,120 @@ test.describe("mobile menu", () => {
 });
 
 test.describe("product presentation", () => {
+  test("preserves a genuine feature swipe ending over a screenshot selector", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 1400 });
+    await page.goto("/");
+    const story = page.getByRole("region", {
+      name: "What you can do with Awy",
+    });
+    const features = story.getByRole("group", {
+      name: "Choose an Awy feature",
+    });
+    await features.getByRole("button", { name: "Spaces", exact: true }).click();
+    const visual = page.locator("#feature-community .story-chapter__visual");
+    const lounges = story
+      .getByRole("group", { name: "Choose a Spaces view" })
+      .getByRole("button", { name: "Lounges", exact: true });
+    await visual.scrollIntoViewIfNeeded();
+    const panel = await visual.boundingBox();
+    const choice = await lounges.boundingBox();
+    const y = choice.y + choice.height / 2;
+    await page.mouse.move(panel.x + panel.width - 8, y);
+    await page.mouse.down();
+    await page.mouse.move(choice.x + choice.width / 2, y);
+    await page.mouse.up();
+    await expect(
+      features.getByRole("button", { name: "Strings", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("keeps view selection local after a swipe is released outside the image panel", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 1400 });
+    await page.goto("/");
+    const story = page.getByRole("region", {
+      name: "What you can do with Awy",
+    });
+    const spaces = story
+      .getByRole("group", { name: "Choose an Awy feature" })
+      .getByRole("button", { name: "Spaces", exact: true });
+    await spaces.click();
+    const visual = page.locator("#feature-community .story-chapter__visual");
+    const lounges = story
+      .getByRole("group", { name: "Choose a Spaces view" })
+      .getByRole("button", { name: "Lounges", exact: true });
+    await visual.scrollIntoViewIfNeeded();
+    const panel = await visual.boundingBox();
+    const choice = await lounges.boundingBox();
+    const y = choice.y + choice.height / 2;
+    await page.mouse.move(panel.x + panel.width - 8, y);
+    await page.mouse.down();
+    await page.mouse.move(panel.x + panel.width + 20, y);
+    await page.mouse.up();
+    await lounges.click();
+    await expect(spaces).toHaveAttribute("aria-pressed", "true");
+    await expect(lounges).toHaveAttribute("aria-pressed", "true");
+    await expect(story.locator("article:not([hidden]) img")).toHaveAttribute(
+      "src",
+      /lounges-840\.webp$/,
+    );
+  });
+
+  test("keeps screen selectors equal in size across layouts and selections", async ({
+    page,
+  }) => {
+    for (const viewport of [
+      { width: 375, height: 812 },
+      { width: 390, height: 844 },
+      { width: 768, height: 1024 },
+      { width: 1280, height: 900 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.goto("/");
+      const features = page.getByRole("group", {
+        name: "Choose an Awy feature",
+      });
+      let expectedSize;
+      const checkChoices = async (selector) => {
+        const buttons = page.locator(selector);
+        for (const button of await buttons.all()) {
+          const bounds = await button.boundingBox();
+          expect(bounds.width).toBeGreaterThanOrEqual(44);
+          expect(bounds.height).toBeGreaterThanOrEqual(44);
+          expectedSize ??= bounds;
+          expect(bounds.width).toBeCloseTo(expectedSize.width, 1);
+          expect(bounds.height).toBeCloseTo(expectedSize.height, 1);
+          expect(
+            await button.evaluate(
+              (node) => node.scrollWidth <= node.clientWidth + 1,
+            ),
+          ).toBe(true);
+        }
+      };
+      await checkChoices(".visual-hero__choices button");
+      await checkChoices(".feature-picker button");
+      await checkChoices("#feature-home .story-view-picker button");
+      await features
+        .getByRole("button", { name: "Spaces", exact: true })
+        .click();
+      await checkChoices("#feature-community .story-view-picker button");
+      await page
+        .getByRole("group", { name: "Choose a Spaces view" })
+        .getByRole("button", { name: "Challenges", exact: true })
+        .click();
+      await checkChoices("#feature-community .story-view-picker button");
+      const overflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(1);
+    }
+  });
+
   test("browses authentic app screens with accessible carousel controls", async ({
     page,
   }) => {
@@ -181,6 +295,7 @@ test.describe("product presentation", () => {
       { label: "Spaces", path: "spaces", kicker: "02 / SPACES" },
       { label: "Strings", path: "strings", kicker: "03 / STRINGS" },
       { label: "Canvas", path: "canvas", kicker: "04 / CANVAS" },
+      { label: "Ripple", path: "ripple", kicker: "05 / RIPPLE" },
     ];
     for (const screen of screens) {
       const choice = picker.getByRole("button", {
@@ -210,18 +325,88 @@ test.describe("product presentation", () => {
     ).toBeDisabled();
     await story.getByRole("button", { name: "Previous Awy feature" }).click();
     await expect(
-      picker.getByRole("button", { name: "Strings", exact: true }),
+      picker.getByRole("button", { name: "Canvas", exact: true }),
     ).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("#hero-screen img")).toHaveAttribute(
       "src",
       /home-840\.webp$/,
     );
     await expect(story.locator(".device-capture")).toHaveCount(0);
-    await expect(story.locator(".device-frame")).toHaveCount(4);
+    await expect(story.locator(".device-frame")).toHaveCount(5);
     await expect(
       page.getByRole("button", { name: "View Awy project" }),
     ).toHaveCount(0);
     await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+
+  test("switches feature detail views without changing the hero", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const story = page.getByRole("region", {
+      name: "What you can do with Awy",
+    });
+    const features = story.getByRole("group", {
+      name: "Choose an Awy feature",
+    });
+    const spaces = features.getByRole("button", {
+      name: "Spaces",
+      exact: true,
+    });
+    await spaces.click();
+    const views = story.getByRole("group", { name: "Choose a Spaces view" });
+    const lounges = views.getByRole("button", { name: "Lounges", exact: true });
+    await lounges.press("Enter");
+    await expect(lounges).toHaveAttribute("aria-pressed", "true");
+    await expect(spaces).toHaveAttribute("aria-pressed", "true");
+    await expect(
+      story.getByRole("heading", {
+        name: "Find a Community. Make Yourself at Home.",
+      }),
+    ).toBeVisible();
+    const image = story.locator("article:not([hidden]) img");
+    await expect(image).toHaveAttribute("src", /lounges-840\.webp$/);
+    await expect
+      .poll(() =>
+        image.evaluate((node) => node.complete && node.naturalWidth > 0),
+      )
+      .toBe(true);
+    for (const button of await views.getByRole("button").all()) {
+      const box = await button.boundingBox();
+      expect(box.width).toBeGreaterThanOrEqual(44);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+    }
+    await features
+      .getByRole("button", { name: "Strings", exact: true })
+      .click();
+    await spaces.click();
+    await expect(image).toHaveAttribute("src", /lounges-840\.webp$/);
+    await views.getByRole("button", { name: "Overview", exact: true }).click();
+    await expect(image).toHaveAttribute("src", /spaces-840\.webp$/);
+    await features.getByRole("button", { name: "Home", exact: true }).click();
+    const homeViews = story.getByRole("group", { name: "Choose a Home view" });
+    await homeViews
+      .getByRole("button", { name: "Profile Studio", exact: true })
+      .press("Enter");
+    await expect(image).toHaveAttribute("src", /studio-840\.webp$/);
+    await expect(
+      story.getByRole("heading", { name: "Your Space. Your Style." }),
+    ).toBeVisible();
+    await homeViews
+      .getByRole("button", { name: "Backdrop", exact: true })
+      .click();
+    await expect(image).toHaveAttribute("src", /backdrop-840\.webp$/);
+    await expect(
+      story.getByRole("heading", { name: "Set the Mood for Your Space." }),
+    ).toBeVisible();
+    await homeViews
+      .getByRole("button", { name: "Your Space", exact: true })
+      .click();
+    await expect(image).toHaveAttribute("src", /home-840\.webp$/);
+    await expect(page.locator("#hero-screen img")).toHaveAttribute(
+      "src",
+      /home-840\.webp$/,
+    );
   });
 
   test("sets development expectations and preserves the brand line", async ({

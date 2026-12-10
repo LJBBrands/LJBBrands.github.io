@@ -45,6 +45,7 @@ describe("Awy product media contract", () => {
       "home",
       "private-connection",
       "canvas",
+      "ripple",
     ]);
   });
   it("preserves screen dimensions and legacy framing support", () => {

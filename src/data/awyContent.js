@@ -32,6 +32,11 @@ export const faqItems = [
       "Profile Studio is how you give your Awy Profile an atmosphere that feels like you.",
   },
   {
+    question: "What Is Ripple?",
+    answer:
+      "Ripple is being built for original writing and sharing external links. Its composer supports a title and up to 500 words. The website shows a development preview; publication and the reading feed are still being validated.",
+  },
+  {
     question: "Is Awy Public Yet?",
     answer:
       "Awy is in development. An external beta is not available yet. You can register your interest or request development updates; neither provides immediate access.",
