@@ -178,7 +178,7 @@ test.describe("product presentation", () => {
     ).toBeDisabled();
     const screens = [
       { label: "Home", path: "home", kicker: "01 / HOME" },
-      { label: "Spaces", path: "spaces", kicker: "02 / LOUNGES" },
+      { label: "Spaces", path: "spaces", kicker: "02 / SPACES" },
       { label: "Strings", path: "strings", kicker: "03 / STRINGS" },
       { label: "Canvas", path: "canvas", kicker: "04 / CANVAS" },
     ];

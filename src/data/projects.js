@@ -9,7 +9,7 @@ const airShot = (
   label,
   alt,
   group,
-  captureDirectory = "iphone-air-2026-10",
+  captureDirectory = "iphone-air-2026-12-09",
 ) => ({
   src: projectAsset("awy", `${captureDirectory}/${name}-840.webp`),
   srcSet: [420, 840]
@@ -67,7 +67,7 @@ export const projects = [
       slides: [
         {
           id: "community",
-          eyebrow: "Lounges",
+          eyebrow: "Spaces",
           title: "Find Your Community In Spaces",
           description:
             "Start in Spaces to discover Lounges around shared interests.",
@@ -75,8 +75,9 @@ export const projects = [
           image: airShot(
             "spaces",
             "Spaces — Find your community",
-            "Awy Spaces on iPhone Air with Lounges and Ripple cards, plus Challenges and Events marked Planned",
+            "Awy Spaces on iPhone Air with Live on Awy, Lounges and Ripple cards; Challenges and Events labeled Design Preview · Sample Data",
             "Community",
+            "iphone-air-2026-12-09",
           ),
         },
         {
@@ -91,7 +92,7 @@ export const projects = [
             "Home — Your Space",
             "Awy Home on iPhone Air with profile, Connections, Statistics, Profile Studio, Notification Hub and the Express Yourself composer",
             "Home",
-            "iphone-air-2026-12",
+            "iphone-air-2026-12-09",
           ),
         },
         {
@@ -108,8 +109,9 @@ export const projects = [
           image: airShot(
             "strings",
             "Strings — Recent conversations",
-            "Awy Strings list on iPhone Air with a recent private conversation and New String button",
+            "Awy Strings on iPhone Air with a pending messaging request, search and filter controls, and New String button",
             "Private Connection",
+            "iphone-air-2026-12-09",
           ),
         },
         {
@@ -122,8 +124,9 @@ export const projects = [
           image: airShot(
             "canvas",
             "Canvas — Your expression space",
-            "Awy Canvas on iPhone Air beneath the Notification Hub, with an Express Yourself composer and management menu",
+            "Awy Home and Canvas on iPhone Air with the Express Yourself composer, media controls and an existing post; historical reactions labeled read-only",
             "Canvas",
+            "iphone-air-2026-12-09",
           ),
         },
       ].map((slide) => attachSurfaceMedia(slide)),
