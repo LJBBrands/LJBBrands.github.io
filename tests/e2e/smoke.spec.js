@@ -164,6 +164,39 @@ test.describe("mobile menu", () => {
 });
 
 test.describe("product presentation", () => {
+  test("keeps view selection local after a swipe is released outside the image panel", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 1400 });
+    await page.goto("/");
+    const story = page.getByRole("region", {
+      name: "What you can do with Awy",
+    });
+    const spaces = story
+      .getByRole("group", { name: "Choose an Awy feature" })
+      .getByRole("button", { name: "Spaces", exact: true });
+    await spaces.click();
+    const visual = page.locator("#feature-community .story-chapter__visual");
+    const lounges = story
+      .getByRole("group", { name: "Choose a Spaces view" })
+      .getByRole("button", { name: "Lounges", exact: true });
+    await visual.scrollIntoViewIfNeeded();
+    const panel = await visual.boundingBox();
+    const choice = await lounges.boundingBox();
+    const y = choice.y + choice.height / 2;
+    await page.mouse.move(panel.x + panel.width - 8, y);
+    await page.mouse.down();
+    await page.mouse.move(panel.x + panel.width + 20, y);
+    await page.mouse.up();
+    await lounges.click();
+    await expect(spaces).toHaveAttribute("aria-pressed", "true");
+    await expect(lounges).toHaveAttribute("aria-pressed", "true");
+    await expect(story.locator("article:not([hidden]) img")).toHaveAttribute(
+      "src",
+      /lounges-840\.webp$/,
+    );
+  });
+
   test("keeps screen selectors equal in size across layouts and selections", async ({
     page,
   }) => {

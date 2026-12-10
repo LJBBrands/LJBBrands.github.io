@@ -64,7 +64,12 @@ export default function ProductStory({ theme }) {
   const endSwipe = (event) => {
     const start = pointerStart.current;
     pointerStart.current = null;
-    if (!start || start.id !== event.pointerId) return;
+    if (
+      event.target.closest("button") ||
+      !start ||
+      start.id !== event.pointerId
+    )
+      return;
     const dx = event.clientX - start.x;
     const dy = event.clientY - start.y;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
@@ -144,6 +149,7 @@ export default function ProductStory({ theme }) {
               <div
                 className="story-chapter__visual"
                 onPointerDown={(event) => {
+                  pointerStart.current = null;
                   if (event.target.closest("button")) return;
                   pointerStart.current = {
                     id: event.pointerId,
