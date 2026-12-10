@@ -28,3 +28,5 @@ The release packet is in the website chat’s `outputs/website-refresh-20261209`
 ## Browser and iPad bookmark branding
 
 The website-wide review found that the favicon and Apple touch icon still displayed LJB initials. They now use proportional 64 px and 180 px PNG representations of the existing approved `awy-app-icon-v3.webp`, with the smaller PNG embedded in the SVG favicon. No new logo was generated or redrawn. Versioned icon references avoid retaining the previous LJB artwork in browser caches. Share graphics and existing policy wording remain unchanged.
+
+The icon review also caught an unversioned favicon reference on the not-found page. All HTML entry pages now use the same versioned icon references. The 404 page identifies Awy and carries the brand line; legal-page navigation says Back to Awy. Privacy/Terms policy wording and dates remain unchanged.
