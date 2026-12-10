@@ -24,3 +24,7 @@ Original PNGs, per-image hashes, responsive derivatives and private capture rece
 ## Verification
 
 The release packet is in the website chat’s `outputs/website-refresh-20261209`. Required CI, production build, static link/accessibility checks, Safari/WebKit checks, responsive previews and final public deployment verification are recorded there. The local Documents dependency reads stalled; validation uses a clean temporary checkout with byte-identical changed source/assets. No hosting, DNS, analytics, form-backend, legal-policy or security configuration change is included.
+
+## Browser and iPad bookmark branding
+
+The website-wide review found that the favicon and Apple touch icon still displayed LJB initials. They now use proportional 64 px and 180 px PNG representations of the existing approved `awy-app-icon-v3.webp`, with the smaller PNG embedded in the SVG favicon. No new logo was generated or redrawn. Versioned icon references avoid retaining the previous LJB artwork in browser caches. Share graphics and existing policy wording remain unchanged.
