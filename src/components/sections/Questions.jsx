@@ -2,32 +2,32 @@ import SectionHeader from "../SectionHeader";
 
 const questions = [
   {
-    question: "What is Awy?",
+    question: "What Is Awy?",
     answer:
       "Awy is a social app in development for Connections, chronological content, conversations, shared-interest Lounges, and personal expression. Keep it Calm. Keep it Real.",
   },
   {
-    question: "What can I explore on this page?",
+    question: "What Can I Explore on This Page?",
     answer:
       "Browse authentic iPhone Air development previews of Home, Spaces, Strings and Canvas in the feature carousel. The hero also lets you switch between Home, Canvas and Strings. These previews do not announce a public release.",
   },
   {
-    question: "Can I try Awy now?",
+    question: "Can I Try Awy Now?",
     answer:
       "Awy is in development. An external beta is not available yet. You can register interest or request development updates; this does not provide immediate access or reserve a beta place.",
   },
   {
-    question: "How are connection and consent being designed?",
+    question: "How Are Connections and Consent Being Designed?",
     answer:
       "Awy is being built around Connections and chronological content, with separate consent choices for messaging and personal spaces.",
   },
   {
-    question: "Who is Awy for?",
+    question: "Who Is Awy For?",
     answer:
       "Awy is for adults 18 and older who want more intentional ways to connect. See the Terms and Privacy Policy for details about using the app.",
   },
   {
-    question: "Where can I ask about investing or partnerships?",
+    question: "Where Can I Ask About Investing or Partnerships?",
     answer:
       "Use the investor inquiry option below to introduce yourself and describe your interest in Awy. You can ask about the product, potential partnerships, or a conversation with the founder.",
   },

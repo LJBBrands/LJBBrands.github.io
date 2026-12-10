@@ -50,7 +50,7 @@ export const projects = [
       "Home",
       "Strings",
       "Lounges",
-      "Live Presence",
+      "Live on Awy",
       "Profiles",
       "Canvas",
     ],
@@ -68,13 +68,13 @@ export const projects = [
         {
           id: "community",
           eyebrow: "Spaces",
-          title: "Find Your Community In Spaces",
+          title: "Find Your Community in Spaces",
           description:
             "Start in Spaces to discover Lounges around shared interests.",
           points: ["Spaces", "Lounges", "Shared interests"],
           image: airShot(
             "spaces",
-            "Spaces — Find your community",
+            "Spaces — Find Your Community",
             "Awy Spaces on iPhone Air with Live on Awy, Lounges and Ripple cards; Challenges and Events labeled Design Preview · Sample Data",
             "Community",
             "iphone-air-2026-12-09",
@@ -83,14 +83,14 @@ export const projects = [
         {
           id: "home",
           eyebrow: "Home",
-          title: "Your Starting Point",
+          title: "Your Space",
           description:
-            "Your profile, Connections, Statistics and Profile Studio sit above the Notification Hub, with Canvas in its own space below.",
-          points: ["Your profile", "Notification Hub", "Separate Canvas"],
+            "Your Space brings your Profile, Connections, Statistics and Profile Studio together above the Notification Hub. Canvas sits below, with room for personal expression.",
+          points: ["Your Space", "Notification Hub", "Canvas"],
           image: airShot(
             "home",
             "Home — Your Space",
-            "Awy Home on iPhone Air with profile, Connections, Statistics, Profile Studio, Notification Hub and the Express Yourself composer",
+            "Awy Home (Your Space) on iPhone Air with your Profile, Connections, Statistics, Profile Studio, Notification Hub and the Express Yourself composer",
             "Home",
             "iphone-air-2026-12-09",
           ),
@@ -98,7 +98,7 @@ export const projects = [
         {
           id: "private-connection",
           eyebrow: "Strings",
-          title: "A Place For Personal Conversations",
+          title: "A Place for Personal Conversations",
           description:
             "Strings bring Awy’s one-to-one conversations together in a dedicated space.",
           points: [
@@ -108,7 +108,7 @@ export const projects = [
           ],
           image: airShot(
             "strings",
-            "Strings — Recent conversations",
+            "Strings — Recent Conversations",
             "Awy Strings on iPhone Air with a pending messaging request, search and filter controls, and New String button",
             "Private Connection",
             "iphone-air-2026-12-09",
@@ -117,13 +117,13 @@ export const projects = [
         {
           id: "canvas",
           eyebrow: "Canvas",
-          title: "Room To Express Yourself",
+          title: "Room to Express Yourself",
           description:
-            "Canvas is your space for personal expression, with its own surface beneath Home.",
+            "Canvas gives personal expression its own area within Home, beneath the Notification Hub.",
           points: ["Your Canvas", "Personal expression", "A space of your own"],
           image: airShot(
             "canvas",
-            "Canvas — Your expression space",
+            "Canvas — Your Expression Space",
             "Awy Home and Canvas on iPhone Air with the Express Yourself composer, media controls and an existing post; historical reactions labeled read-only",
             "Canvas",
             "iphone-air-2026-12-09",
@@ -159,5 +159,5 @@ export function getAppProjects() {
 export const navItems = [
   { label: "Explore Awy", href: "#projects" },
   { label: "Questions", href: "#questions" },
-  { label: "Register interest", href: "#get-involved" },
+  { label: "Register Interest", href: "#get-involved" },
 ];

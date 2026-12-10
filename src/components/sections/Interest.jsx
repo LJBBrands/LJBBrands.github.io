@@ -49,7 +49,7 @@ export default function Interest({ theme }) {
       <SectionHeader
         theme={theme}
         kicker="Get Involved"
-        title="Be Part Of What’s Next."
+        title="Be Part of What’s Next."
         titleId="interest-heading"
         description="Awy is in development. Register your interest, request updates, or start a conversation about supporting what comes next."
       />

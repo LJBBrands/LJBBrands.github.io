@@ -11,7 +11,7 @@ export default function LjbHero({ theme }) {
     slides.find((slide) => slide.id === id),
   );
   const [selected, setSelected] = useState(0);
-  const labels = ["Your space", "Your Canvas", "Your Strings"];
+  const labels = ["Your Space", "Your Canvas", "Your Strings"];
   return (
     <section id="top" className="visual-hero mx-auto max-w-6xl scroll-mt-24">
       <div className="visual-hero__intro">
@@ -20,11 +20,11 @@ export default function LjbHero({ theme }) {
           A SOCIAL APP FOR CONNECTION
         </p>
         <h1>
-          Your people.
+          Your People.
           <br />
-          Your conversations.
+          Your Conversations.
           <br />
-          <span style={{ color: theme.accent }}>Your space.</span>
+          <span style={{ color: theme.accent }}>Your Space.</span>
         </h1>
         <p className="visual-hero__description">
           A calmer place for your Connections, conversations, and personal
@@ -37,7 +37,7 @@ export default function LjbHero({ theme }) {
             onClick={handleSectionClick("get-involved")}
             className="story-cta"
           >
-            Register interest
+            Register Interest
           </a>
           <a
             href="#projects"

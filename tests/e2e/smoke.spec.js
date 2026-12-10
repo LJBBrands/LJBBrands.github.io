@@ -141,7 +141,7 @@ test.describe("mobile menu", () => {
   test("restores page scroll after the menu closes", async ({ page }) => {
     await page.goto("/");
     await page
-      .getByRole("heading", { name: "Here’s what connection looks like." })
+      .getByRole("heading", { name: "Here’s What Connection Looks Like." })
       .scrollIntoViewIfNeeded();
     const before = await page.evaluate(() => window.scrollY);
     expect(before).toBeGreaterThan(50);
@@ -244,7 +244,7 @@ test.describe("product presentation", () => {
     );
     await page
       .locator("#questions summary")
-      .filter({ hasText: "Can I try Awy now?" })
+      .filter({ hasText: "Can I Try Awy Now?" })
       .click();
     await expect(
       page.getByText(
@@ -267,7 +267,7 @@ test.describe("consumer navigation", () => {
     await expect(nav.getByRole("link", { name: "Explore Awy" })).toBeVisible();
     await expect(nav.getByRole("link", { name: "Questions" })).toBeVisible();
     await expect(
-      nav.getByRole("link", { name: "Register interest" }),
+      nav.getByRole("link", { name: "Register Interest" }),
     ).toBeVisible();
     await expect(nav.getByRole("link", { name: "Investors" })).toHaveCount(0);
 
@@ -276,7 +276,7 @@ test.describe("consumer navigation", () => {
       page.getByRole("heading", { name: "A Little More About Awy." }),
     ).toBeInViewport();
 
-    await nav.getByRole("link", { name: "Register interest" }).click();
+    await nav.getByRole("link", { name: "Register Interest" }).click();
     await expect(
       page.getByRole("form", { name: "Waitlist inquiry" }),
     ).toBeInViewport();
@@ -291,7 +291,7 @@ test.describe("consumer navigation", () => {
     await expect(menu.getByRole("link", { name: "Explore Awy" })).toBeVisible();
     await expect(menu.getByRole("link", { name: "Questions" })).toBeVisible();
     await expect(
-      menu.getByRole("link", { name: "Register interest" }),
+      menu.getByRole("link", { name: "Register Interest" }),
     ).toBeVisible();
 
     await menu.getByRole("link", { name: "Questions" }).click();
@@ -303,10 +303,10 @@ test.describe("consumer navigation", () => {
     await page.getByRole("button", { name: "Open menu" }).click();
     await page
       .getByRole("navigation", { name: "Mobile" })
-      .getByRole("link", { name: "Register interest" })
+      .getByRole("link", { name: "Register Interest" })
       .click();
     await expect(
-      page.getByRole("heading", { name: "Be Part Of What’s Next." }),
+      page.getByRole("heading", { name: "Be Part of What’s Next." }),
     ).toBeInViewport();
     await expect(
       page.getByRole("form", { name: "Waitlist inquiry" }),
@@ -408,7 +408,7 @@ test("hero screen choices work with the keyboard and preserve waitlist navigatio
 }) => {
   await page.goto("/");
   const choices = page.getByRole("group", { name: "Explore Awy screens" });
-  const home = choices.getByRole("button", { name: "Your space", exact: true });
+  const home = choices.getByRole("button", { name: "Your Space", exact: true });
   await expect(home).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#hero-screen img")).toHaveAttribute(
     "src",
@@ -426,7 +426,7 @@ test("hero screen choices work with the keyboard and preserve waitlist navigatio
     /canvas-840\.webp$/,
   );
   await expect(page.locator("#hero-screen figcaption")).toHaveText(
-    "Canvas — Your expression space · iPhone Air development preview",
+    "Canvas — Your Expression Space · iPhone Air development preview",
   );
   await expect(page.locator("#hero-screen .device-frame")).toHaveCount(1);
   const strings = choices.getByRole("button", {
@@ -442,7 +442,7 @@ test("hero screen choices work with the keyboard and preserve waitlist navigatio
     /strings-840\.webp$/,
   );
   await expect(page.locator("#hero-screen figcaption")).toHaveText(
-    "Strings — Recent conversations · iPhone Air development preview",
+    "Strings — Recent Conversations · iPhone Air development preview",
   );
   await home.click();
   await expect(strings).toHaveAttribute("aria-pressed", "false");
@@ -453,7 +453,7 @@ test("hero screen choices work with the keyboard and preserve waitlist navigatio
   );
   await page
     .locator(".visual-hero")
-    .getByRole("link", { name: "Register interest" })
+    .getByRole("link", { name: "Register Interest" })
     .click();
   await expect(
     page.getByRole("form", { name: "Waitlist inquiry" }),

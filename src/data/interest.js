@@ -4,7 +4,7 @@ export const interestOptions = [
   {
     id: "waitlist",
     label: "Waitlist",
-    title: "Interested in trying Awy?",
+    title: "Interested in Trying Awy?",
     description:
       "Awy is in development and an external beta isn’t available yet. Register your interest in future opportunities to try it.",
     subject: "Awy waitlist request",
@@ -12,14 +12,14 @@ export const interestOptions = [
   {
     id: "updates",
     label: "Updates",
-    title: "Stay close to Awy’s progress.",
+    title: "Stay Close to Awy’s Progress.",
     description: "Request emails about Awy’s development and availability.",
     subject: "Awy updates request",
   },
   {
     id: "investor",
     label: "Investors & Partners",
-    title: "Help support Awy’s next steps.",
+    title: "Help Support Awy’s Next Steps.",
     description:
       "Introduce yourself to discuss investment interest, partnerships, or ways to support the product.",
     subject: "Awy investor or partnership inquiry",

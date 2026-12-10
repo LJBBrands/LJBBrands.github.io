@@ -53,7 +53,7 @@ describe("public portfolio", () => {
     expect(navItems).toEqual([
       { label: "Explore Awy", href: "#projects" },
       { label: "Questions", href: "#questions" },
-      { label: "Register interest", href: "#get-involved" },
+      { label: "Register Interest", href: "#get-involved" },
     ]);
   });
 
@@ -65,7 +65,7 @@ describe("public portfolio", () => {
       "Home",
       "Strings",
       "Lounges",
-      "Live Presence",
+      "Live on Awy",
       "Profiles",
       "Canvas",
     ]);
