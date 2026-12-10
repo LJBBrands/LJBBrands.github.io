@@ -1,4 +1,4 @@
-export const brandLine = "Keep it Calm. Keep it Real.";
+export const brandLine = "Keep it Simple. Keep it Real.";
 
 export const faqItems = [
   {

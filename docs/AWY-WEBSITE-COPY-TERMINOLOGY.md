@@ -6,7 +6,7 @@ The founder identified a Home description that said “Your profile” instead o
 
 Use consistent title case for page and feature headings, FAQ question titles, navigation, action labels and screenshot captions. Keep short connecting words such as **in**, **of**, **by**, **to**, **for**, **on**, **and** and **or** lowercase unless first or last. Use sentence case for descriptive paragraphs, status messages and form instructions; retain the spelling and capitalization of named app features within them.
 
-The exact brand line is an intentional exception and remains **Keep it Calm. Keep it Real.** Do not recase its “it”. The social graphic’s “Your Space” now agrees with the website and app; its SVG was rendered directly to PNG without editing app screenshots.
+The exact brand line is an intentional exception and remains **Keep it Simple. Keep it Real.** Do not recase its “it”. The social graphic’s “Your Space” now agrees with the website and app; its SVG was rendered directly to PNG without editing app screenshots.
 
 ## App terminology
 

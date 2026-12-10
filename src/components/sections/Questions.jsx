@@ -1,10 +1,10 @@
 import SectionHeader from "../SectionHeader";
+import { brandLine } from "../../data/awyContent";
 
 const questions = [
   {
     question: "What Is Awy?",
-    answer:
-      "Awy is a social app in development for Connections, chronological content, conversations, shared-interest Lounges, and personal expression. Keep it Calm. Keep it Real.",
+    answer: `Awy is a social app in development for Connections, chronological content, conversations, shared-interest Lounges, and personal expression. ${brandLine}`,
   },
   {
     question: "What Can I Explore on This Page?",

@@ -229,12 +229,12 @@ test.describe("product presentation", () => {
   }) => {
     await page.goto("/");
     await expect(page.locator(".visual-hero .brand-line")).toHaveText(
-      "Keep it Calm. Keep it Real.",
+      "Keep it Simple. Keep it Real.",
     );
     await expect(
       page
         .locator("footer")
-        .getByText("Keep it Calm. Keep it Real.", { exact: true }),
+        .getByText("Keep it Simple. Keep it Real.", { exact: true }),
     ).toBeVisible();
     await expect(page.locator(".development-badge")).toHaveText(
       "In development",
@@ -253,7 +253,7 @@ test.describe("product presentation", () => {
     ).toBeVisible();
     await expect(page.locator('[name="description"]')).toHaveAttribute(
       "content",
-      /Keep it Calm\. Keep it Real\./,
+      /Keep it Simple\. Keep it Real\./,
     );
   });
 });
