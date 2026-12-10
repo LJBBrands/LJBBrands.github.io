@@ -18,7 +18,7 @@ export const AWY_CURRENT_ASSET_CONTRACT = Object.freeze({
   width: 840,
   height: 1824,
   presentation: "screen",
-  directory: "iphone-air-2026-10/",
+  directory: "iphone-air-2026-12-09/",
 });
 
 export function isPreframedPresentation(presentation) {

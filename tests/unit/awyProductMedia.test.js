@@ -21,7 +21,9 @@ describe("Awy product media contract", () => {
   it("provides authentic, correctly sized previews with responsive assets", () => {
     for (const slide of getProjectById("awy").showcase.slides) {
       const shot = getSlideStoryImage(slide);
-      expect(shot.src).toMatch(/iphone-air-2026-(10|12)\/[a-z]+-840\.webp$/);
+      expect(shot.src).toMatch(
+        /iphone-air-\d{4}-\d{2}(?:-\d{2})?\/[a-z]+-840\.webp$/,
+      );
       expect(shot).toMatchObject({ width: 840, height: 1824, preview: true });
       expect(shot.demo).toBeUndefined();
       expect(shot.label).toContain("iPhone Air development preview");

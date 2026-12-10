@@ -16,7 +16,7 @@ const chapters = [
   },
   {
     id: "community",
-    label: "LOUNGES",
+    label: "SPACES",
     title: "A place for what brings you together.",
     description:
       "Start in Spaces to discover Lounges around shared interests. Find a community where the conversation already has something in common.",
@@ -30,7 +30,7 @@ const chapters = [
     title: "A place for personal conversations.",
     description:
       "Strings bring your one-to-one conversations together in a dedicated space, with recent conversations close at hand.",
-    detail: "A quieter place to keep in touch.",
+    detail: "Development preview shown with a pending messaging request.",
     link: "Connect on your terms",
   },
   {
