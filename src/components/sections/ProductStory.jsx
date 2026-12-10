@@ -8,39 +8,39 @@ const chapters = [
   {
     id: "home",
     label: "HOME",
-    title: "Your starting point in Awy.",
+    title: "Your Starting Point in Awy.",
     description:
-      "Your profile, Connections, Statistics and Profile Studio sit together above the Notification Hub. Canvas has its own space beneath them.",
+      "Your Space brings your Profile, Connections, Statistics and Profile Studio together above the Notification Hub. Canvas sits below, with room for personal expression.",
     detail: "Your identity and activity, brought together.",
-    link: "Stay connected",
+    link: "Stay Connected",
   },
   {
     id: "community",
     label: "SPACES",
-    title: "A place for what brings you together.",
+    title: "A Place for What Brings You Together.",
     description:
       "Start in Spaces to discover Lounges around shared interests. Find a community where the conversation already has something in common.",
     detail:
       "Challenges and Events shown here are design previews with sample data.",
-    link: "Find your people",
+    link: "Find Your People",
   },
   {
     id: "private-connection",
     label: "STRINGS",
-    title: "A place for personal conversations.",
+    title: "A Place for Personal Conversations.",
     description:
       "Strings bring your one-to-one conversations together in a dedicated space, with recent conversations close at hand.",
     detail: "Development preview shown with a pending messaging request.",
-    link: "Connect on your terms",
+    link: "Connect on Your Terms",
   },
   {
     id: "canvas",
     label: "CANVAS",
-    title: "A little room for self-expression.",
+    title: "A Little Room for Self-Expression.",
     description:
-      "Canvas gives personal expression a place of its own beneath Home, with the composer and management menu together.",
-    detail: "Your Canvas. Your space to express yourself.",
-    link: "Explore your space",
+      "Canvas gives personal expression its own area within Home, beneath the Notification Hub. The Express Yourself composer and your posts sit together.",
+    detail: "Your Canvas. Room to express yourself.",
+    link: "Explore Your Canvas",
   },
 ];
 
