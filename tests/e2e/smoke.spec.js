@@ -164,6 +164,35 @@ test.describe("mobile menu", () => {
 });
 
 test.describe("product presentation", () => {
+  test("preserves a genuine feature swipe ending over a screenshot selector", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 1400 });
+    await page.goto("/");
+    const story = page.getByRole("region", {
+      name: "What you can do with Awy",
+    });
+    const features = story.getByRole("group", {
+      name: "Choose an Awy feature",
+    });
+    await features.getByRole("button", { name: "Spaces", exact: true }).click();
+    const visual = page.locator("#feature-community .story-chapter__visual");
+    const lounges = story
+      .getByRole("group", { name: "Choose a Spaces view" })
+      .getByRole("button", { name: "Lounges", exact: true });
+    await visual.scrollIntoViewIfNeeded();
+    const panel = await visual.boundingBox();
+    const choice = await lounges.boundingBox();
+    const y = choice.y + choice.height / 2;
+    await page.mouse.move(panel.x + panel.width - 8, y);
+    await page.mouse.down();
+    await page.mouse.move(choice.x + choice.width / 2, y);
+    await page.mouse.up();
+    await expect(
+      features.getByRole("button", { name: "Strings", exact: true }),
+    ).toHaveAttribute("aria-pressed", "true");
+  });
+
   test("keeps view selection local after a swipe is released outside the image panel", async ({
     page,
   }) => {

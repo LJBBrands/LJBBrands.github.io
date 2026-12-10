@@ -33,7 +33,7 @@ The captured Ripple feed showed temporarily unavailable and is not a public show
 
 ## Validation boundary
 
-Final website doctor, CI, 46 unit tests, production build, static link/accessibility checks and all 19 Safari checks passed with Studio and Backdrop included. Keyboard switching, hero independence, selected state retention and 44-pixel controls are covered. Earlier and final results overlap; do not sum them. Existing two moderate development dependency advisories are unchanged; no dependency upgrade was made. Final logs, screenshot previews and an exact file manifest belong in the website task output packet.
+Final website doctor, CI, 46 unit tests, production build, static link/accessibility checks and all 20 Safari checks passed with Studio and Backdrop included. Keyboard switching, hero independence, selected state retention and 44-pixel controls are covered. Earlier and final results overlap; do not sum them. Existing two moderate development dependency advisories are unchanged; no dependency upgrade was made. Final logs, screenshot previews and an exact file manifest belong in the website task output packet.
 
 ## Approved uniformity pass
 
@@ -41,4 +41,4 @@ All hero and feature selectors share the same 120 × 44 pixel dimensions and sta
 
 ## Swipe review correction
 
-The initial review identified a real stale-pointer case: a swipe released outside the image panel could make a later screenshot-selector click also change the main feature. A real-pointer Safari regression reproduced the failure before the fix. New pointer gestures now clear prior gesture state, and selector-button releases are excluded from feature swipes. The unchanged regression then passed in the full 19-check Safari run. Original failure evidence is retained separately; no failed release was deployed.
+The initial review identified a real stale-pointer case: a swipe released outside the image panel could make a later screenshot-selector click also change the main feature. A real-pointer Safari regression reproduced the failure before the fix. The first correction passed the stale-pointer regression in a 19-check Safari run. Follow-up review identified an overly broad release-target guard that suppressed a genuine swipe ending over a selector; a second real-pointer test reproduced that failure. The final fix clears stale state when a new press starts, while preserving the original valid-swipe release behavior. Both regressions pass in the full 20-check Safari run. Original failure evidence is retained separately; no failed release was deployed.
