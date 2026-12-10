@@ -27,6 +27,20 @@ const airShot = (
   preview: true,
 });
 
+const spacesOverview = airShot(
+  "spaces",
+  "Spaces — Find Your Community",
+  "Awy Spaces on iPhone Air with Live on Awy, Lounges and Ripple cards; Challenges and Events labeled Design Preview · Sample Data",
+  "Community",
+);
+
+const homeOverview = airShot(
+  "home",
+  "Home — Your Space",
+  "Awy Home (Your Space) on iPhone Air with your Profile, Connections, Statistics, Profile Studio, Notification Hub and the Express Yourself composer",
+  "Home",
+);
+
 /*
   Public Awy set only. Continue excluding Membership, Moderator Tools,
   unfinished billing, incomplete workflows, admin-heavy menus, and
@@ -72,13 +86,57 @@ export const projects = [
           description:
             "Start in Spaces to discover Lounges around shared interests.",
           points: ["Spaces", "Lounges", "Shared interests"],
-          image: airShot(
-            "spaces",
-            "Spaces — Find Your Community",
-            "Awy Spaces on iPhone Air with Live on Awy, Lounges and Ripple cards; Challenges and Events labeled Design Preview · Sample Data",
-            "Community",
-            "iphone-air-2026-12-09",
-          ),
+          image: spacesOverview,
+          storyViews: [
+            { id: "overview", label: "Overview", image: spacesOverview },
+            {
+              id: "lounges",
+              label: "Lounges",
+              title: "Find a Community. Make Yourself at Home.",
+              description:
+                "Explore joined Lounges and featured communities around shared interests, with category and search controls close at hand.",
+              detail: "Your communities and new discoveries, in one view.",
+              image: airShot(
+                "lounges",
+                "Lounges — Find Your Community",
+                "Awy Lounges on iPhone Air with Search, category and Create controls, joined Support Lounge and Local Hangout cards, and Featured by Awy",
+                "Community",
+                "iphone-air-2026-12-10",
+              ),
+            },
+            {
+              id: "events",
+              label: "Events",
+              title: "Find Your People. Discover Your Corner.",
+              description:
+                "A look at Awy’s Events design, with places to explore, upcoming gatherings and a local area selector.",
+              detail:
+                "Design Preview · Sample Data. Places, people and events shown are fictional.",
+              image: airShot(
+                "events",
+                "Events — Design Preview · Sample Data",
+                "Awy Events on iPhone Air, labeled Design Preview · Sample Data, with fictional Harbor Quarter places, Juniper Studio, The Lantern Room and a photo-walk event",
+                "Community",
+                "iphone-air-2026-12-10",
+              ),
+            },
+            {
+              id: "challenges",
+              label: "Challenges",
+              title: "Little Discoveries. More You.",
+              description:
+                "A look at Awy’s Challenges design, with a personal journey and prompts for creating, connecting, learning and unplugging.",
+              detail:
+                "Design Preview · Sample Data. Progress and participation shown are fictional.",
+              image: airShot(
+                "challenges",
+                "Challenges — Design Preview · Sample Data",
+                "Awy Challenges on iPhone Air, labeled Design Preview · Sample Data, showing My Journey sample progress and Create, Connect, Learn and Unplug categories",
+                "Community",
+                "iphone-air-2026-12-10",
+              ),
+            },
+          ],
         },
         {
           id: "home",
@@ -87,13 +145,42 @@ export const projects = [
           description:
             "Your Space brings your Profile, Connections, Statistics and Profile Studio together above the Notification Hub. Canvas sits below, with room for personal expression.",
           points: ["Your Space", "Notification Hub", "Canvas"],
-          image: airShot(
-            "home",
-            "Home — Your Space",
-            "Awy Home (Your Space) on iPhone Air with your Profile, Connections, Statistics, Profile Studio, Notification Hub and the Express Yourself composer",
-            "Home",
-            "iphone-air-2026-12-09",
-          ),
+          image: homeOverview,
+          storyViews: [
+            { id: "overview", label: "Your Space", image: homeOverview },
+            {
+              id: "studio",
+              label: "Profile Studio",
+              title: "Your Space. Your Style.",
+              description:
+                "Profile Studio brings your public identity, avatar, backdrop and color choices together. Explore the controls that shape how your Profile looks.",
+              detail:
+                "Current interface preview. Saving and applying changes are still being validated.",
+              image: airShot(
+                "studio",
+                "Profile Studio — Your Identity and Style",
+                "Awy Profile Studio on iPhone Air with Profile, Backdrop and Colors tabs, a Robot avatar preset, and public Profile Identity fields for the iPhone Air Test account",
+                "Home",
+                "iphone-air-2026-12-10",
+              ),
+            },
+            {
+              id: "backdrop",
+              label: "Backdrop",
+              title: "Set the Mood for Your Space.",
+              description:
+                "Explore backdrops such as Galaxy Aurora, Nebula Violet and Orbit Blue in Profile Studio’s Theme Gallery.",
+              detail:
+                "Theme Gallery interface preview. Charity themes have separate access requirements.",
+              image: airShot(
+                "backdrop",
+                "Profile Studio — Backdrop Gallery",
+                "Awy Profile Studio Backdrop tab on iPhone Air with rectangular theme previews including Galaxy Aurora, Nebula Violet and Orbit Blue; ordinary themes and customization labeled free, with no purchase or theme save demonstrated",
+                "Home",
+                "iphone-air-2026-12-10",
+              ),
+            },
+          ],
         },
         {
           id: "private-connection",
@@ -127,6 +214,21 @@ export const projects = [
             "Awy Home and Canvas on iPhone Air with the Express Yourself composer, media controls and an existing post; historical reactions labeled read-only",
             "Canvas",
             "iphone-air-2026-12-09",
+          ),
+        },
+        {
+          id: "ripple",
+          eyebrow: "Ripple",
+          title: "A Place for Your Ideas",
+          description:
+            "Ripple is being built for original writing and sharing links to stories that matter to you.",
+          points: ["Original writing", "Shared links", "Your ideas"],
+          image: airShot(
+            "ripple",
+            "Ripple — Writing Interface Preview",
+            "Awy Write a Ripple composer on iPhone Air with empty Title and Body fields, a 500-word limit, media controls and an optional External link field; interface preview only",
+            "Expression",
+            "iphone-air-2026-12-10",
           ),
         },
       ].map((slide) => attachSurfaceMedia(slide)),

@@ -1106,6 +1106,7 @@ summary::-webkit-details-marker {
   border-bottom: 1px solid rgba(224, 232, 255, 0.12);
 }
 .feature-picker button,
+.story-view-picker button,
 .feature-controls button {
   min-width: 44px;
   min-height: 44px;
@@ -1116,7 +1117,8 @@ summary::-webkit-details-marker {
   font-size: 0.875rem;
   color: #f1efff;
 }
-.feature-picker button[aria-pressed="true"] {
+.feature-picker button[aria-pressed="true"],
+.story-view-picker button[aria-pressed="true"] {
   color: #10152d;
   border-color: #c0b2ff;
   background: linear-gradient(130deg, #c4b7ff, #a9d5ff);
@@ -1126,6 +1128,7 @@ summary::-webkit-details-marker {
   font-weight: 600;
 }
 .feature-picker button:hover,
+.story-view-picker button:hover,
 .feature-controls button:hover:not(:disabled) {
   border-color: #c4b7ff;
 }
@@ -1261,6 +1264,26 @@ summary::-webkit-details-marker {
   color: #111;
   border-color: #b8a7ff;
 }
+.visual-hero__choices button,
+.feature-picker button,
+.story-view-picker button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 7.5rem;
+  width: 7.5rem;
+  height: 2.75rem;
+  padding-inline: 0.5rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.visual-hero__phone .device-caption,
+.story-chapter__visual .device-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.5em;
+}
 .story-chapter {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1307,6 +1330,13 @@ summary::-webkit-details-marker {
     rgb(128 202 255 / 0.12),
     rgb(255 255 255 / 0.02) 70%
   );
+}
+.story-view-picker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
 }
 .story-chapter__visual .device-frame--hero,
 .story-chapter__visual .device-capture--hero {

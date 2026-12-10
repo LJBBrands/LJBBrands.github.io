@@ -42,11 +42,22 @@ const chapters = [
     detail: "Your Canvas. Room to express yourself.",
     link: "Explore Your Canvas",
   },
+  {
+    id: "ripple",
+    label: "RIPPLE",
+    title: "A Place for Your Ideas.",
+    description:
+      "Ripple is being built for original writing and sharing links to stories that matter to you. Give your idea a title, write a short article, or add an external link.",
+    detail:
+      "Writing interface preview · Up to 500 words. Publishing and the reading feed are still being validated.",
+    link: "Follow Awy’s Development",
+  },
 ];
 
 export default function ProductStory({ theme }) {
   const slides = getProjectById("awy").showcase.slides;
   const [selected, setSelected] = useState(0);
+  const [selectedViews, setSelectedViews] = useState({});
   const pointerStart = useRef(null);
   const select = (index) =>
     setSelected(Math.max(0, Math.min(chapters.length - 1, index)));
@@ -86,9 +97,18 @@ export default function ProductStory({ theme }) {
         ))}
       </div>
       {chapters.map((chapter, index) => {
-        const screenshot = getSlideStoryImage(
-          slides.find((slide) => slide.id === chapter.id),
-        );
+        const slide = slides.find((item) => item.id === chapter.id);
+        const views = slide.storyViews ?? [
+          {
+            id: chapter.id,
+            label: slide.eyebrow,
+            image: getSlideStoryImage(slide),
+          },
+        ];
+        const view =
+          views.find((item) => item.id === selectedViews[chapter.id]) ??
+          views[0];
+        const screenshot = view.image;
         return (
           <article
             key={chapter.id}
@@ -102,11 +122,13 @@ export default function ProductStory({ theme }) {
               <p className="story-kicker" style={{ color: theme.accent }}>
                 {String(index + 1).padStart(2, "0")} / {chapter.label}
               </p>
-              <h2>{chapter.title}</h2>
+              <h2>{view.title ?? chapter.title}</h2>
               <p className="story-chapter__description">
-                {chapter.description}
+                {view.description ?? chapter.description}
               </p>
-              <p className="story-chapter__detail">{chapter.detail}</p>
+              <p className="story-chapter__detail">
+                {view.detail ?? chapter.detail}
+              </p>
               <p className="feature-preview-note">
                 App in development · UI preview
               </p>
@@ -122,6 +144,7 @@ export default function ProductStory({ theme }) {
               <div
                 className="story-chapter__visual"
                 onPointerDown={(event) => {
+                  if (event.target.closest("button")) return;
                   pointerStart.current = {
                     id: event.pointerId,
                     x: event.clientX,
@@ -133,7 +156,33 @@ export default function ProductStory({ theme }) {
                   pointerStart.current = null;
                 }}
               >
-                <ProductMedia screenshot={screenshot} size="hero" caption />
+                <div id={`feature-${chapter.id}-screen`}>
+                  <ProductMedia screenshot={screenshot} size="hero" caption />
+                </div>
+                {views.length > 1 ? (
+                  <div
+                    className="story-view-picker"
+                    role="group"
+                    aria-label={`Choose a ${slide.eyebrow} view`}
+                  >
+                    {views.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        aria-pressed={item.id === view.id}
+                        aria-controls={`feature-${chapter.id}-screen`}
+                        onClick={() =>
+                          setSelectedViews((current) => ({
+                            ...current,
+                            [chapter.id]: item.id,
+                          }))
+                        }
+                      >
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
               </div>
             ) : null}
           </article>

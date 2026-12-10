@@ -9,7 +9,12 @@ const questions = [
   {
     question: "What Can I Explore on This Page?",
     answer:
-      "Browse authentic iPhone Air development previews of Home, Spaces, Strings and Canvas in the feature carousel. The hero also lets you switch between Home, Canvas and Strings. These previews do not announce a public release.",
+      "Browse authentic iPhone Air development previews of Home, Profile Studio, Spaces, Lounges, Strings, Canvas and the Ripple writing interface. Events and Challenges are labeled design previews with sample data. The hero also lets you switch between Home, Canvas and Strings. These previews do not announce a public release.",
+  },
+  {
+    question: "What Is Ripple?",
+    answer:
+      "Ripple is being built for original writing and sharing links. Its composer has a title, room for up to 500 words, and an optional external link. The writing interface is shown here as a development preview; publication and the reading feed are still being validated.",
   },
   {
     question: "Can I Try Awy Now?",
