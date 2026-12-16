@@ -1,5 +1,8 @@
 export const brandLine = "Keep it Simple. Keep it Real.";
 
+export const platformRoadmap =
+  "Planned for iOS, iPadOS and watchOS. Android coming later.";
+
 export const faqItems = [
   {
     question: "What Is Awy?",

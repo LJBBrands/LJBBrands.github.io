@@ -1,5 +1,5 @@
 import SectionHeader from "../SectionHeader";
-import { brandLine } from "../../data/awyContent";
+import { brandLine, platformRoadmap } from "../../data/awyContent";
 
 const questions = [
   {
@@ -9,12 +9,16 @@ const questions = [
   {
     question: "What Can I Explore on This Page?",
     answer:
-      "Browse authentic iPhone Air development previews of Home, Profile Studio, Spaces, Lounges, Strings, Canvas and the Ripple writing interface. Events and Challenges are labeled design previews with sample data. The hero also lets you switch between Home, Canvas and Strings. These previews do not announce a public release.",
+      "Browse authentic iPhone Air and iPhone Duo development previews. The Duo gallery includes Home, Spaces, Strings and Profile Studio layouts. The Air gallery also includes Lounges, Canvas and the Ripple writing interface. Events and Challenges are labeled design previews with sample data. These previews do not announce a public release.",
   },
   {
     question: "What Is Ripple?",
     answer:
       "Ripple is being built for original writing and sharing links. Its composer has a title, room for up to 500 words, and an optional external link. The writing interface is shown here as a development preview; publication and the reading feed are still being validated.",
+  },
+  {
+    question: "Which Platforms Are Planned?",
+    answer: `${platformRoadmap} Awy is in development, and an external beta is not available yet. Release dates have not been announced.`,
   },
   {
     question: "Can I Try Awy Now?",
