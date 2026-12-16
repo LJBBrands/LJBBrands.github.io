@@ -427,6 +427,20 @@ test.describe("product presentation", () => {
     await expect(page.locator(".availability-note")).toHaveText(
       "External beta isn’t available yet.",
     );
+    await expect(page.locator(".platform-roadmap")).toHaveText(
+      "Planned for iOS, iPadOS and watchOS. Android coming later.",
+    );
+    await page
+      .locator("#questions summary")
+      .filter({ hasText: "Which Platforms Are Planned?" })
+      .click();
+    await expect(
+      page
+        .locator("#questions details")
+        .filter({ hasText: "Which Platforms Are Planned?" }),
+    ).toContainText(
+      "Planned for iOS, iPadOS and watchOS. Android coming later.",
+    );
     await page
       .locator("#questions summary")
       .filter({ hasText: "Can I Try Awy Now?" })

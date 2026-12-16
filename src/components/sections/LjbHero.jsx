@@ -3,7 +3,7 @@ import ProductMedia from "../ProductMedia";
 import { getSlideHeroImage } from "../../data/awyProductMedia";
 import { getProjectById } from "../../data/projects";
 import { handleSectionClick } from "../../utils/scrollToSection";
-import { brandLine } from "../../data/awyContent";
+import { brandLine, platformRoadmap } from "../../data/awyContent";
 
 export default function LjbHero({ theme }) {
   const slides = getProjectById("awy").showcase.slides;
@@ -48,6 +48,7 @@ export default function LjbHero({ theme }) {
           </a>
         </div>
         <p className="brand-line">{brandLine}</p>
+        <p className="platform-roadmap">{platformRoadmap}</p>
         <p className="availability-note">External beta isn’t available yet.</p>
       </div>
       <div className="visual-hero__product">

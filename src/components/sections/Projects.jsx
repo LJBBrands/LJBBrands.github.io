@@ -1,4 +1,4 @@
-import ProductStory from "./ProductStory";
+import DeviceShowcase from "./DeviceShowcase";
 import SectionHeader from "../SectionHeader";
 
 export default function Projects({ theme }) {
@@ -14,7 +14,7 @@ export default function Projects({ theme }) {
         description="Browse real app screens and the spaces we’re building for connection."
       />
 
-      <ProductStory theme={theme} />
+      <DeviceShowcase theme={theme} />
       <div className="product-principles" aria-label="The Awy direction">
         <div>
           <h3>Real Connections</h3>

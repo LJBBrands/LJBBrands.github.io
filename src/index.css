@@ -1069,6 +1069,18 @@ summary::-webkit-details-marker {
   font-size: 0.875rem;
   color: rgba(255, 255, 255, 0.76);
 }
+.platform-roadmap {
+  margin-top: 0.75rem;
+  max-width: 30rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: #e5deff;
+}
+@media (max-width: 767px) {
+  .platform-roadmap {
+    margin-inline: auto;
+  }
+}
 .interest-panel {
   border-radius: 2rem;
 }
@@ -1182,6 +1194,129 @@ summary::-webkit-details-marker {
 }
 
 /* Product-led homepage: readable screens and one action per chapter. */
+.showcase-device-picker,
+.duo-feature-picker,
+.duo-view-picker,
+.duo-screen-picker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.showcase-device-picker {
+  margin-bottom: 1.25rem;
+}
+.showcase-device-picker button,
+.duo-feature-picker button,
+.duo-view-picker button,
+.duo-screen-picker button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 7.5rem;
+  width: 7.5rem;
+  height: 2.75rem;
+  padding-inline: 0.5rem;
+  border: 1px solid rgba(224, 232, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #f1efff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.showcase-device-picker button[aria-pressed="true"],
+.duo-feature-picker button[aria-pressed="true"],
+.duo-view-picker button[aria-pressed="true"],
+.duo-screen-picker button[aria-pressed="true"] {
+  color: #10152d;
+  border-color: #c0b2ff;
+  background: linear-gradient(130deg, #c4b7ff, #a9d5ff);
+}
+.showcase-device-picker button:hover,
+.duo-feature-picker button:hover,
+.duo-view-picker button:hover,
+.duo-screen-picker button:hover {
+  border-color: #c4b7ff;
+}
+.device-showcase > [hidden] {
+  display: none;
+}
+.duo-story {
+  margin-bottom: 2rem;
+}
+.duo-feature-picker {
+  border-bottom: 1px solid rgba(224, 232, 255, 0.12);
+  padding: 1.25rem 1rem;
+}
+.duo-story__content {
+  padding: clamp(1rem, 4vw, 3rem);
+}
+.duo-story__copy {
+  max-width: 44rem;
+  margin-inline: auto;
+  text-align: center;
+}
+.duo-story h2 {
+  margin-top: 1rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.duo-story .story-chapter__description {
+  margin-top: 1.25rem;
+}
+.duo-view-picker,
+.duo-screen-picker {
+  margin-bottom: 1rem;
+}
+.duo-screen {
+  max-width: 850px;
+  margin-inline: auto;
+}
+.duo-capture__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 12rem;
+  padding: 0;
+  background: transparent;
+}
+.duo-capture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.duo-screen--cover {
+  max-width: 350px;
+}
+.duo-capture .device-caption {
+  margin-top: 0.75rem;
+  margin-inline: auto;
+  min-height: 3em;
+}
+.duo-capture__full {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  color: #d8d0ff;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.duo-selection-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .visual-hero {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
