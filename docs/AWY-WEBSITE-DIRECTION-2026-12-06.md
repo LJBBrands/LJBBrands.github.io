@@ -4,7 +4,7 @@ Prepared December 6; the founder authorized publication of this design and copy 
 
 ## Founder direction
 
-Preserve the existing Awy navy, violet, and blue design while making app capabilities easier to explore. Use a shared Liquid Glass material with readable text and less clutter. The exact brand line is **Keep it Calm. Keep it Real.**
+Preserve the existing Awy navy, violet, and blue design while making app capabilities easier to explore. Use a shared Liquid Glass material with readable text and less clutter. See the [copy and terminology guide](AWY-WEBSITE-COPY-TERMINOLOGY.md) for the current brand language.
 
 Product copy centers on Connections, chronological content, and separate consent choices for messaging and personal spaces. No follower model or follower-count marketing was added. Development intent is described as work in progress. No unfinished Issue 06 workflow, guest posting, or universal theme unlocking is advertised as shipped.
 
