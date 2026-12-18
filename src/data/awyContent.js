@@ -1,4 +1,5 @@
-export const brandLine = "Keep it Simple. Keep it Real.";
+export const brandLine = "Always Welcoming You";
+export const brandStoryLine = "Awy (Away) from the Bullsh!t";
 
 export const platformRoadmap =
   "Planned for iOS, iPadOS and watchOS. Android coming later.";

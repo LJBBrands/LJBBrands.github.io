@@ -4,22 +4,28 @@ import { getSlideHeroImage } from "../../data/awyProductMedia";
 import { getProjectById } from "../../data/projects";
 import { handleSectionClick } from "../../utils/scrollToSection";
 import { brandLine, platformRoadmap } from "../../data/awyContent";
+import { duoFeatures } from "../../data/awyDuoMedia";
+import { DuoCapture } from "./DuoShowcase";
 
-export default function LjbHero({ theme }) {
+export default function LjbHero({ theme, device }) {
   const slides = getProjectById("awy").showcase.slides;
   const choices = ["home", "canvas", "private-connection"].map((id) =>
     slides.find((slide) => slide.id === id),
   );
   const [selected, setSelected] = useState(0);
   const labels = ["Your Space", "Your Canvas", "Your Strings"];
+  const duoHome = duoFeatures[0].views[0].screens.inside;
   return (
-    <section id="top" className="visual-hero mx-auto max-w-6xl scroll-mt-24">
+    <section
+      className="visual-hero mx-auto max-w-6xl"
+      aria-labelledby="awy-heading"
+    >
       <div className="visual-hero__intro">
         <p className="development-badge">In development</p>
-        <p className="story-kicker" style={{ color: theme.accent }}>
-          A SOCIAL APP FOR CONNECTION
+        <p className="story-kicker brand-line" style={{ color: theme.accent }}>
+          {brandLine}
         </p>
-        <h1>
+        <h1 id="awy-heading">
           Your People.
           <br />
           Your Conversations.
@@ -27,9 +33,9 @@ export default function LjbHero({ theme }) {
           <span style={{ color: theme.accent }}>Your Space.</span>
         </h1>
         <p className="visual-hero__description">
-          A calmer place for your Connections, conversations, and personal
-          expression. Awy is being built around chronological content and
-          separate consent choices for messaging and personal spaces.
+          Awy is a social app for Connections, conversations, and personal
+          expression. We’re building it around chronological posts and separate
+          consent choices for messaging and personal spaces.
         </p>
         <div className="mt-7 flex flex-wrap gap-3">
           <a
@@ -47,35 +53,57 @@ export default function LjbHero({ theme }) {
             Explore Awy
           </a>
         </div>
-        <p className="brand-line">{brandLine}</p>
         <p className="platform-roadmap">{platformRoadmap}</p>
         <p className="availability-note">External beta isn’t available yet.</p>
       </div>
-      <div className="visual-hero__product">
-        <div id="hero-screen" className="visual-hero__phone" aria-live="polite">
-          <ProductMedia
-            screenshot={getSlideHeroImage(choices[selected])}
-            size="hero"
-            priority
-          />
-        </div>
-        <div
-          className="visual-hero__choices"
-          role="group"
-          aria-label="Explore Awy screens"
-        >
-          {choices.map((slide, index) => (
-            <button
-              key={slide.id}
-              type="button"
-              aria-pressed={selected === index}
-              aria-controls="hero-screen"
-              onClick={() => setSelected(index)}
-            >
-              {labels[index]}
-            </button>
-          ))}
-        </div>
+      <div
+        className={
+          device === "air"
+            ? "visual-hero__product"
+            : "visual-hero__product visual-hero__product--wide"
+        }
+        id="hero-screen"
+        aria-live="polite"
+      >
+        {device === "air" ? (
+          <div className="visual-hero__phone">
+            <ProductMedia
+              screenshot={getSlideHeroImage(choices[selected])}
+              size="hero"
+              priority
+            />
+          </div>
+        ) : null}
+        {device === "duo" ? (
+          <DuoCapture screenshot={duoHome} priority showFullImage={false} />
+        ) : null}
+        {device === "ipad" ? (
+          <div className="ipad-preview glass-panel">
+            <h2>Awy on iPad Pro</h2>
+            <p>
+              The iPad layout is in development. Screenshots are in preparation.
+            </p>
+          </div>
+        ) : null}
+        {device === "air" ? (
+          <div
+            className="visual-hero__choices"
+            role="group"
+            aria-label="Explore Awy screens"
+          >
+            {choices.map((slide, index) => (
+              <button
+                key={slide.id}
+                type="button"
+                aria-pressed={selected === index}
+                aria-controls="hero-screen"
+                onClick={() => setSelected(index)}
+              >
+                {labels[index]}
+              </button>
+            ))}
+          </div>
+        ) : null}
       </div>
     </section>
   );

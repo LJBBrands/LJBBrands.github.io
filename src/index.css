@@ -1058,12 +1058,6 @@ summary::-webkit-details-marker {
   font-size: 0.875rem;
   font-weight: 500;
 }
-.brand-line {
-  margin-top: 1.75rem;
-  font-size: 1rem;
-  font-weight: 500;
-  color: #e5deff;
-}
 .availability-note {
   margin-top: 0.6rem;
   font-size: 0.875rem;
@@ -1088,17 +1082,26 @@ summary::-webkit-details-marker {
   padding: 0.5rem 1.5rem;
   border-radius: 1.75rem;
 }
+.brand-story {
+  margin: 2.5rem 0 1rem;
+}
+.brand-story > h3 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 650;
+  line-height: 1.2;
+  color: #f2eeff;
+}
 .product-principles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2rem;
-  margin: 2.5rem 0 1rem;
 }
 .product-principles > div {
   padding-left: 1rem;
   border-left: 2px solid rgba(184, 167, 255, 0.45);
 }
-.product-principles h3 {
+.product-principles h4 {
   color: #e5deff;
   font-size: 1rem;
   font-weight: 600;
@@ -1194,7 +1197,7 @@ summary::-webkit-details-marker {
 }
 
 /* Product-led homepage: readable screens and one action per chapter. */
-.showcase-device-picker,
+.device-picker__options,
 .duo-feature-picker,
 .duo-view-picker,
 .duo-screen-picker {
@@ -1203,10 +1206,10 @@ summary::-webkit-details-marker {
   justify-content: center;
   gap: 0.5rem;
 }
-.showcase-device-picker {
-  margin-bottom: 1.25rem;
+.device-picker {
+  padding-top: calc(4.75rem + var(--safe-top));
 }
-.showcase-device-picker button,
+.device-picker__options button,
 .duo-feature-picker button,
 .duo-view-picker button,
 .duo-screen-picker button {
@@ -1225,7 +1228,7 @@ summary::-webkit-details-marker {
   font-weight: 600;
   white-space: nowrap;
 }
-.showcase-device-picker button[aria-pressed="true"],
+.device-picker__options button[aria-pressed="true"],
 .duo-feature-picker button[aria-pressed="true"],
 .duo-view-picker button[aria-pressed="true"],
 .duo-screen-picker button[aria-pressed="true"] {
@@ -1233,7 +1236,7 @@ summary::-webkit-details-marker {
   border-color: #c0b2ff;
   background: linear-gradient(130deg, #c4b7ff, #a9d5ff);
 }
-.showcase-device-picker button:hover,
+.device-picker__options button:hover,
 .duo-feature-picker button:hover,
 .duo-view-picker button:hover,
 .duo-screen-picker button:hover {
@@ -1241,6 +1244,18 @@ summary::-webkit-details-marker {
 }
 .device-showcase > [hidden] {
   display: none;
+}
+.device-picker__options button {
+  flex: 1 1 0;
+  flex-direction: column;
+  width: auto;
+  max-width: 9.5rem;
+  min-width: 0;
+  height: auto;
+  min-height: 3rem;
+  padding: 0.35rem 0.25rem;
+  line-height: 1.2;
+  white-space: normal;
 }
 .duo-story {
   margin-bottom: 2rem;
@@ -1322,7 +1337,7 @@ summary::-webkit-details-marker {
   grid-template-columns: 1.1fr 1fr;
   align-items: center;
   gap: 3rem;
-  padding: calc(5rem + var(--safe-top)) 0 5rem;
+  padding: 2rem 0 5rem;
 }
 .visual-hero h1 {
   font-size: clamp(2.6rem, 4vw, 3.7rem);
@@ -1374,6 +1389,21 @@ summary::-webkit-details-marker {
     rgb(128 202 255 / 0.13),
     transparent 65%
   );
+}
+.ipad-preview {
+  display: grid;
+  gap: 0.75rem;
+  place-content: center;
+  min-height: 13rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+.ipad-preview h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+.ipad-preview p {
+  color: var(--ljb-muted);
 }
 .visual-hero__phone .device-frame--hero,
 .visual-hero__phone .device-capture--hero {
@@ -1484,7 +1514,11 @@ summary::-webkit-details-marker {
   .visual-hero {
     grid-template-columns: 1fr;
     gap: 1.5rem;
-    padding: calc(5.5rem + var(--safe-top)) 0 4rem;
+    padding: 1.5rem 0 4rem;
+  }
+  .visual-hero__product--wide {
+    order: -1;
+    padding-top: 0;
   }
   .visual-hero__phone .device-frame--hero,
   .visual-hero__phone .device-capture--hero {

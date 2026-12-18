@@ -1,31 +1,13 @@
-import { useState } from "react";
 import ProductStory from "./ProductStory";
 import DuoShowcase from "./DuoShowcase";
 
-export default function DeviceShowcase({ theme }) {
-  const [device, setDevice] = useState("air");
+export default function DeviceShowcase({ theme, device }) {
   return (
-    <div className="device-showcase">
-      <div
-        className="showcase-device-picker"
-        role="group"
-        aria-label="Choose an iPhone model"
-      >
-        {[
-          ["air", "iPhone Air"],
-          ["duo", "iPhone Duo"],
-        ].map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={device === id}
-            aria-controls={`showcase-${id}`}
-            onClick={() => setDevice(id)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+    <div
+      id="device-showcase"
+      className="device-showcase"
+      hidden={device === "ipad"}
+    >
       <div id="showcase-air" hidden={device !== "air"}>
         <ProductStory theme={theme} />
       </div>

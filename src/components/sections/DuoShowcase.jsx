@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { duoFeatures } from "../../data/awyDuoMedia";
 
-function DuoCapture({ screenshot }) {
+export function DuoCapture({
+  screenshot,
+  priority = false,
+  showFullImage = true,
+}) {
   const [failed, setFailed] = useState(false);
   return (
     <figure className="duo-capture">
@@ -18,7 +22,7 @@ function DuoCapture({ screenshot }) {
             alt={screenshot.alt}
             width={screenshot.width}
             height={screenshot.height}
-            loading="lazy"
+            loading={priority ? "eager" : "lazy"}
             decoding="async"
             draggable={false}
             onError={() => setFailed(true)}
@@ -26,7 +30,7 @@ function DuoCapture({ screenshot }) {
         )}
       </div>
       <figcaption className="device-caption">{screenshot.label}</figcaption>
-      {!failed ? (
+      {showFullImage && !failed ? (
         <a
           className="duo-capture__full"
           href={screenshot.src}

@@ -38,7 +38,7 @@ test.describe("homepage smoke", () => {
     });
   }
 
-  test("keeps the hero badge clear of fixed navigation with a top safe area", async ({
+  test("keeps the top device chooser clear of fixed navigation with a safe area", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -50,12 +50,12 @@ test.describe("homepage smoke", () => {
       const headerBottom = await page
         .locator(".site-header")
         .evaluate((node) => node.getBoundingClientRect().bottom);
-      const badgeTop = await page
-        .locator(".development-badge")
+      const chooserTop = await page
+        .getByRole("group", { name: "Choose a device" })
         .evaluate((node) => node.getBoundingClientRect().top);
       expect(
-        badgeTop,
-        `badge should clear navigation at a ${safeTop}px top safe area`,
+        chooserTop,
+        `chooser should clear navigation at a ${safeTop}px top safe area`,
       ).toBeGreaterThanOrEqual(headerBottom + 16);
     }
   });
@@ -409,17 +409,16 @@ test.describe("product presentation", () => {
     );
   });
 
-  test("sets development expectations and preserves the brand line", async ({
-    page,
-  }) => {
+  test("shows the Awy brand and development status", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".visual-hero .brand-line")).toHaveText(
-      "Keep it Simple. Keep it Real.",
+      "Always Welcoming You",
     );
     await expect(
-      page
-        .locator("footer")
-        .getByText("Keep it Simple. Keep it Real.", { exact: true }),
+      page.locator("footer").getByText("Always Welcoming You", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Awy (Away) from the Bullsh!t" }),
     ).toBeVisible();
     await expect(page.locator(".development-badge")).toHaveText(
       "In development",
@@ -452,7 +451,7 @@ test.describe("product presentation", () => {
     ).toBeVisible();
     await expect(page.locator('[name="description"]')).toHaveAttribute(
       "content",
-      /Keep it Simple\. Keep it Real\./,
+      /Always Welcoming You/,
     );
   });
 });

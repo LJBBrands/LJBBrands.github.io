@@ -4,7 +4,7 @@ test("keeps Air and Duo selections independent and exposes only captured views",
   page,
 }) => {
   await page.goto("/");
-  const devices = page.getByRole("group", { name: "Choose an iPhone model" });
+  const devices = page.getByRole("group", { name: "Choose a device" });
   const air = devices.getByRole("button", { name: "iPhone Air", exact: true });
   const duo = devices.getByRole("button", { name: "iPhone Duo", exact: true });
   const airFeatures = page.getByRole("group", {
@@ -14,6 +14,10 @@ test("keeps Air and Duo selections independent and exposes only captured views",
     .getByRole("button", { name: "Strings", exact: true })
     .click();
   await duo.press("Enter");
+  await expect(page.locator("#hero-screen img")).toHaveAttribute(
+    "src",
+    /iphone-duo-official-2026-12-15\/home-inside-1280.webp$/,
+  );
   const story = page.getByRole("region", {
     name: "Awy on iPhone Duo",
     exact: true,
@@ -53,6 +57,18 @@ test("keeps Air and Duo selections independent and exposes only captured views",
   await expect(
     views.getByRole("button", { name: "Profile Studio", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
+  await devices
+    .getByRole("button", { name: "iPad Pro", exact: true })
+    .press("Enter");
+  await expect(page.locator("#hero-screen")).toContainText("Awy on iPad Pro");
+  await expect(page.locator("#hero-screen img")).toHaveCount(0);
+  await expect(story).toBeHidden();
+  await expect(airFeatures).toBeHidden();
+  await duo.press("Enter");
+  await expect(
+    views.getByRole("button", { name: "Profile Studio", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await air.press("Enter");
   await expect(page.locator("#hero-screen img")).toHaveAttribute(
     "src",
     /home-840.webp$/,
@@ -128,9 +144,7 @@ test("keeps Duo selectors uniform and screenshots within phone, tablet and deskt
       name: "Awy on iPhone Duo",
       exact: true,
     });
-    for (const button of await page
-      .locator(".showcase-device-picker button, .duo-story button")
-      .all()) {
+    for (const button of await page.locator(".duo-story button").all()) {
       const box = await button.boundingBox();
       expect(box.width).toBeCloseTo(120, 1);
       expect(box.height).toBeCloseTo(44, 1);
