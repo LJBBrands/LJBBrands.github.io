@@ -1,7 +1,15 @@
+const refreshedCaptures = [
+  "home-inside",
+  "spaces-cover",
+  "lounges-cover",
+  "studio-inside",
+];
+
 const capture = (name, screen, alt) => {
   const inside = screen === "inside";
   const widths = inside ? [640, 1280] : [440, 879];
-  const base = `${import.meta.env.BASE_URL}projects/awy/iphone-duo-official-2026-12-15/${name}`;
+  const date = refreshedCaptures.includes(name) ? "2026-12-18" : "2026-12-15";
+  const base = `${import.meta.env.BASE_URL}projects/awy/iphone-duo-official-${date}/${name}`;
   return {
     src: `${base}-${widths[1]}.webp`,
     srcSet: widths.map((width) => `${base}-${width}.webp ${width}w`).join(", "),
@@ -36,7 +44,7 @@ export const duoFeatures = [
           inside: capture(
             "home-inside",
             "inside",
-            "Awy Home on the iPhone Duo inside screen, with Profile and Notification Hub on the left and the Canvas composer and empty Your Canvas area on the right",
+            "Awy Home on the iPhone Duo inside screen, with Profile and Notification Hub on the left and Bookmarks, Archive and the empty Your Canvas area on the right",
           ),
         },
       },
@@ -61,11 +69,10 @@ export const duoFeatures = [
   {
     id: "spaces",
     label: "Spaces",
-    title: "Your Interests. A Wider View.",
+    title: "Find Your Community in Spaces",
     description:
-      "Explore the Spaces layout across both Duo screens, with Live on Awy, Lounges and Ripple in view.",
-    detail:
-      "Interface preview. Events and Challenges are previews; live Lounge activity is unavailable in this capture.",
+      "Explore Spaces on both Duo screens, with Live on Awy and quick access to Lounges, Ripple, Challenges and Events.",
+    detail: "Activity shown reflects the development environment.",
     views: [
       {
         id: "overview",
@@ -74,12 +81,27 @@ export const duoFeatures = [
           cover: capture(
             "spaces-cover",
             "cover",
-            "Awy Spaces on the iPhone Duo cover screen, with Live on Awy, Lounges and Ripple; Events and Challenges marked Preview Available",
+            "Awy Spaces on the iPhone Duo cover screen with Live on Awy and cards for Lounges, Ripple, Challenges and Events",
           ),
           inside: capture(
             "spaces-inside",
             "inside",
             "Awy Spaces on the iPhone Duo inside screen, with a wide Live on Awy panel above Lounges and Ripple cards; Active Lounges unavailable and Events and Challenges marked Preview Available",
+          ),
+        },
+      },
+      {
+        id: "lounges",
+        label: "Lounges",
+        title: "Find a Community. Make Yourself at Home.",
+        description:
+          "Browse Lounge categories and find the communities you’ve joined.",
+        detail: "The cover view shows Support Lounge and Local Hangout.",
+        screens: {
+          cover: capture(
+            "lounges-cover",
+            "cover",
+            "Awy Lounges on the iPhone Duo cover screen with a category selector, Your Lounges, and the joined Support Lounge and Local Hangout",
           ),
         },
       },

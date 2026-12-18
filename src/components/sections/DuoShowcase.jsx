@@ -1,49 +1,6 @@
 import { useState } from "react";
 import { duoFeatures } from "../../data/awyDuoMedia";
-
-export function DuoCapture({
-  screenshot,
-  priority = false,
-  showFullImage = true,
-}) {
-  const [failed, setFailed] = useState(false);
-  return (
-    <figure className="duo-capture">
-      <div className="duo-capture__stage">
-        {failed ? (
-          <p role="status">
-            This preview couldn’t load. Choose another view or refresh the page.
-          </p>
-        ) : (
-          <img
-            src={screenshot.src}
-            srcSet={screenshot.srcSet}
-            sizes={screenshot.sizes}
-            alt={screenshot.alt}
-            width={screenshot.width}
-            height={screenshot.height}
-            loading={priority ? "eager" : "lazy"}
-            decoding="async"
-            draggable={false}
-            onError={() => setFailed(true)}
-          />
-        )}
-      </div>
-      <figcaption className="device-caption">{screenshot.label}</figcaption>
-      {showFullImage && !failed ? (
-        <a
-          className="duo-capture__full"
-          href={screenshot.src}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="View the current iPhone Duo preview at full resolution in a new tab"
-        >
-          View Full Image <span aria-hidden="true">↗</span>
-        </a>
-      ) : null}
-    </figure>
-  );
-}
+import FramedCapture from "../FramedCapture";
 
 export default function DuoShowcase({ theme }) {
   const [featureId, setFeatureId] = useState("home");
@@ -56,7 +13,9 @@ export default function DuoShowcase({ theme }) {
   const screenKey = `${featureId}-${view.id}`;
   const screen = view.screens[selectedScreens[screenKey]]
     ? selectedScreens[screenKey]
-    : "inside";
+    : featureId === "spaces" || !view.screens.inside
+      ? "cover"
+      : "inside";
   const screenshot = view.screens[screen];
 
   return (
@@ -98,7 +57,7 @@ export default function DuoShowcase({ theme }) {
           <div
             className="duo-view-picker"
             role="group"
-            aria-label="Choose an iPhone Duo Home view"
+            aria-label={`Choose an iPhone Duo ${feature.label} view`}
           >
             {feature.views.map((item) => (
               <button
@@ -146,7 +105,7 @@ export default function DuoShowcase({ theme }) {
           </div>
         ) : null}
         <div id="duo-screen" className={`duo-screen duo-screen--${screen}`}>
-          <DuoCapture key={screenshot.src} screenshot={screenshot} />
+          <FramedCapture key={screenshot.src} screenshot={screenshot} />
         </div>
         <p
           className="duo-selection-status"

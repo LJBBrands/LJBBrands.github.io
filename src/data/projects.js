@@ -30,15 +30,17 @@ const airShot = (
 const spacesOverview = airShot(
   "spaces",
   "Spaces — Find Your Community",
-  "Awy Spaces on iPhone Air with Live on Awy, Lounges and Ripple cards; Challenges and Events labeled Design Preview · Sample Data",
+  "Awy Spaces on iPhone Air with Live on Awy and cards for Lounges, Ripple, Challenges, and Events",
   "Community",
+  "iphone-air-2026-12-18",
 );
 
 const homeOverview = airShot(
   "home",
   "Home — Your Space",
-  "Awy Home (Your Space) on iPhone Air with your Profile, Connections, Statistics, Profile Studio, Notification Hub and the Express Yourself composer",
+  "Awy Home (Your Space) on iPhone Air with Profile, Connections, Statistics, Profile Studio, Notification Hub, and New Canvas Post",
   "Home",
+  "iphone-air-2026-12-18",
 );
 
 /*

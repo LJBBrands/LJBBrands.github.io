@@ -12,11 +12,7 @@ export default function Projects({ theme, device }) {
         theme={theme}
         kicker="Explore Awy"
         title="Here’s What Connection Looks Like."
-        description={
-          device === "ipad"
-            ? "The iPad Pro gallery is in preparation."
-            : "Browse real app screens and the spaces we’re building for connection."
-        }
+        description="Browse real app screens and the spaces we’re building for connection."
       />
 
       <DeviceShowcase theme={theme} device={device} />

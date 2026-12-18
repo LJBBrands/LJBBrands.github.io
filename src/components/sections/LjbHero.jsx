@@ -5,7 +5,8 @@ import { getProjectById } from "../../data/projects";
 import { handleSectionClick } from "../../utils/scrollToSection";
 import { brandLine, platformRoadmap } from "../../data/awyContent";
 import { duoFeatures } from "../../data/awyDuoMedia";
-import { DuoCapture } from "./DuoShowcase";
+import FramedCapture from "../FramedCapture";
+import { ipadViews } from "../../data/awyIpadMedia";
 
 export default function LjbHero({ theme, device }) {
   const slides = getProjectById("awy").showcase.slides;
@@ -75,15 +76,14 @@ export default function LjbHero({ theme, device }) {
           </div>
         ) : null}
         {device === "duo" ? (
-          <DuoCapture screenshot={duoHome} priority showFullImage={false} />
+          <FramedCapture screenshot={duoHome} priority showFullImage={false} />
         ) : null}
         {device === "ipad" ? (
-          <div className="ipad-preview glass-panel">
-            <h2>Awy on iPad Pro</h2>
-            <p>
-              The iPad layout is in development. Screenshots are in preparation.
-            </p>
-          </div>
+          <FramedCapture
+            screenshot={ipadViews[0].screenshot}
+            priority
+            showFullImage={false}
+          />
         ) : null}
         {device === "air" ? (
           <div
