@@ -1290,7 +1290,7 @@ summary::-webkit-details-marker {
   max-width: 850px;
   margin-inline: auto;
 }
-.duo-capture__stage {
+.framed-capture__stage {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1299,7 +1299,7 @@ summary::-webkit-details-marker {
   padding: 0;
   background: transparent;
 }
-.duo-capture img {
+.framed-capture img {
   display: block;
   width: 100%;
   height: auto;
@@ -1308,12 +1308,12 @@ summary::-webkit-details-marker {
 .duo-screen--cover {
   max-width: 350px;
 }
-.duo-capture .device-caption {
+.framed-capture .device-caption {
   margin-top: 0.75rem;
   margin-inline: auto;
   min-height: 3em;
 }
-.duo-capture__full {
+.framed-capture__full {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1389,21 +1389,6 @@ summary::-webkit-details-marker {
     rgb(128 202 255 / 0.13),
     transparent 65%
   );
-}
-.ipad-preview {
-  display: grid;
-  gap: 0.75rem;
-  place-content: center;
-  min-height: 13rem;
-  padding: 1.5rem;
-  text-align: center;
-}
-.ipad-preview h2 {
-  font-size: 1.5rem;
-  font-weight: 600;
-}
-.ipad-preview p {
-  color: var(--ljb-muted);
 }
 .visual-hero__phone .device-frame--hero,
 .visual-hero__phone .device-capture--hero {

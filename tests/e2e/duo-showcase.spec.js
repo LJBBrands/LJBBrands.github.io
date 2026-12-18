@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("keeps Air and Duo selections independent and exposes only captured views", async ({
+test("keeps device selections independent and shows captured views", async ({
   page,
 }) => {
   await page.goto("/");
@@ -16,7 +16,7 @@ test("keeps Air and Duo selections independent and exposes only captured views",
   await duo.press("Enter");
   await expect(page.locator("#hero-screen img")).toHaveAttribute(
     "src",
-    /iphone-duo-official-2026-12-15\/home-inside-1280.webp$/,
+    /iphone-duo-official-2026-12-18\/home-inside-1280.webp$/,
   );
   const story = page.getByRole("region", {
     name: "Awy on iPhone Duo",
@@ -60,8 +60,25 @@ test("keeps Air and Duo selections independent and exposes only captured views",
   await devices
     .getByRole("button", { name: "iPad Pro", exact: true })
     .press("Enter");
-  await expect(page.locator("#hero-screen")).toContainText("Awy on iPad Pro");
-  await expect(page.locator("#hero-screen img")).toHaveCount(0);
+  await expect(page.locator("#hero-screen img")).toHaveAttribute(
+    "src",
+    /ipad-pro-2026-12-18\/home-1200\.webp$/,
+  );
+  const ipad = page.getByRole("region", { name: "Awy on iPad Pro" });
+  await expect(
+    ipad.getByRole("heading", { name: "Your Space on iPad Pro" }),
+  ).toBeVisible();
+  await expect(ipad.getByRole("img")).toHaveAttribute("height", "920");
+  await expect(ipad.getByRole("img")).toHaveAttribute("alt", /Settings/);
+  const ipadSpaces = ipad.getByRole("button", { name: "Spaces", exact: true });
+  await ipadSpaces.press("Enter");
+  await expect(
+    ipad.getByRole("heading", { name: "Spaces on iPad Pro" }),
+  ).toBeVisible();
+  await expect(ipad.getByRole("link")).toHaveAttribute(
+    "href",
+    /ipad-pro-2026-12-18\/spaces-1200\.webp$/,
+  );
   await expect(story).toBeHidden();
   await expect(airFeatures).toBeHidden();
   await duo.press("Enter");
@@ -73,6 +90,10 @@ test("keeps Air and Duo selections independent and exposes only captured views",
     "src",
     /home-840.webp$/,
   );
+  await devices
+    .getByRole("button", { name: "iPad Pro", exact: true })
+    .press("Enter");
+  await expect(ipadSpaces).toHaveAttribute("aria-pressed", "true");
 });
 
 test("loads authentic Duo captures in the official open and closed product frames", async ({
@@ -112,13 +133,25 @@ test("loads authentic Duo captures in the official open and closed product frame
       await expect(image).toHaveAttribute("height", String(height));
       await expect(image).toHaveAttribute(
         "src",
-        /\/iphone-duo-official-2026-12-15\//,
+        /\/iphone-duo-official-2026-12-(15|18)\//,
       );
       const box = await image.boundingBox();
       expect(box.width / box.height).toBeCloseTo(width / height, 2);
       await expect(story.locator("figcaption")).toContainText(screen);
     }
   }
+  await features.getByRole("button", { name: "Spaces", exact: true }).click();
+  await story
+    .getByRole("group", { name: "Choose an iPhone Duo Spaces view" })
+    .getByRole("button", { name: "Lounges", exact: true })
+    .click();
+  await expect(story.locator("img")).toHaveAttribute(
+    "src",
+    /lounges-cover-879\.webp$/,
+  );
+  await expect(
+    story.getByRole("group", { name: "Choose an iPhone Duo screen" }),
+  ).toHaveCount(0);
   await features.getByRole("button", { name: "Home", exact: true }).click();
   await story
     .getByRole("button", { name: "Profile Studio", exact: true })
@@ -144,7 +177,7 @@ test("keeps Duo selectors uniform and screenshots within phone, tablet and deskt
       name: "Awy on iPhone Duo",
       exact: true,
     });
-    for (const button of await page.locator(".duo-story button").all()) {
+    for (const button of await story.getByRole("button").all()) {
       const box = await button.boundingBox();
       expect(box.width).toBeCloseTo(120, 1);
       expect(box.height).toBeCloseTo(44, 1);
@@ -154,11 +187,11 @@ test("keeps Duo selectors uniform and screenshots within phone, tablet and deskt
         ),
       ).toBe(true);
     }
-    await expect(story.locator(".duo-capture__stage")).toHaveCSS(
+    await expect(story.locator(".framed-capture__stage")).toHaveCSS(
       "border-top-width",
       "0px",
     );
-    await expect(story.locator(".duo-capture__stage")).toHaveCSS(
+    await expect(story.locator(".framed-capture__stage")).toHaveCSS(
       "padding",
       "0px",
     );
@@ -191,7 +224,7 @@ test("retains keyboard screen switching with reduced motion and recovers after a
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.route(
-    "**/iphone-duo-official-2026-12-15/home-inside-*.webp",
+    "**/iphone-duo-official-2026-12-18/home-inside-*.webp",
     (route) => route.abort(),
   );
   await page.goto("/");
