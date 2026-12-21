@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import AtmosphereBackground from "./components/AtmosphereBackground";
 import SiteNav from "./components/SiteNav";
 import Contact from "./components/sections/Contact";
@@ -6,14 +6,11 @@ import LjbHero from "./components/sections/LjbHero";
 import Interest from "./components/sections/Interest";
 import Questions from "./components/sections/Questions";
 import Projects from "./components/sections/Projects";
-import DevicePicker from "./components/DevicePicker";
 import SiteFooter from "./components/sections/SiteFooter";
 import { ljbTheme } from "./data/ljbTheme";
 import { scrollToSection } from "./utils/scrollToSection";
 
 export default function App() {
-  const [device, setDevice] = useState("air");
-
   useEffect(() => {
     const hash = window.location.hash.replace("#", "");
     if (!hash) return undefined;
@@ -34,9 +31,8 @@ export default function App() {
 
         <div id="site-main">
           <main className="relative px-5 py-6 sm:px-8 lg:px-10">
-            <DevicePicker device={device} onSelect={setDevice} />
-            <LjbHero theme={ljbTheme} device={device} />
-            <Projects theme={ljbTheme} device={device} />
+            <LjbHero theme={ljbTheme} />
+            <Projects theme={ljbTheme} />
             <Questions theme={ljbTheme} />
             <Interest theme={ljbTheme} />
             <Contact theme={ljbTheme} />

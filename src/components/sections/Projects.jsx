@@ -2,20 +2,15 @@ import DeviceShowcase from "./DeviceShowcase";
 import SectionHeader from "../SectionHeader";
 import { brandStoryLine } from "../../data/awyContent";
 
-export default function Projects({ theme, device }) {
+export default function Projects({ theme }) {
   return (
     <section
       id="projects"
       className="mx-auto max-w-6xl scroll-mt-24 pb-16 sm:pb-20"
     >
-      <SectionHeader
-        theme={theme}
-        kicker="Explore Awy"
-        title="Here’s What Connection Looks Like."
-        description="Browse real app screens and the spaces we’re building for connection."
-      />
+      <SectionHeader theme={theme} title="Here’s What Connection Looks Like." />
 
-      <DeviceShowcase theme={theme} device={device} />
+      <DeviceShowcase />
       <section className="brand-story" aria-labelledby="brand-story-heading">
         <h3 id="brand-story-heading">{brandStoryLine}</h3>
         <div className="product-principles">

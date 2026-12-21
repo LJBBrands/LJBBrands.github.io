@@ -7,6 +7,8 @@ const captureDates = {
   "challenges-inside": "2026-12-21",
   "events-cover": "2026-12-21",
   "lounges-cover": "2026-12-18",
+  "lounges-inside": "2026-12-21",
+  "events-inside": "2026-12-21",
   "studio-inside": "2026-12-21",
   "studio-colors-inside": "2026-12-21",
 };
@@ -123,6 +125,11 @@ export const duoFeatures = [
             "cover",
             "Awy Lounges on the iPhone Duo cover screen with a category selector, Your Lounges, and the joined Support Lounge and Local Hangout",
           ),
+          inside: capture(
+            "lounges-inside",
+            "inside",
+            "Awy Lounges on the unfolded iPhone Duo, with a full-width category filter and Your Lounges above the two-column Joined Lounges directory",
+          ),
         },
       },
       {
@@ -158,6 +165,11 @@ export const duoFeatures = [
             "events-cover",
             "cover",
             "Awy Events on the iPhone Duo cover screen, with Explore by Area, an optional city or area filter, and an empty results view",
+          ),
+          inside: capture(
+            "events-inside",
+            "inside",
+            "Awy Events on the unfolded iPhone Duo with a wide Explore by Area section, city or area filter, and empty results",
           ),
         },
       },
