@@ -4,6 +4,7 @@ export default function FramedCapture({
   screenshot,
   priority = false,
   showFullImage = true,
+  fullImageLabel = "View the current device preview at full resolution in a new tab",
 }) {
   const [failed, setFailed] = useState(false);
   return (
@@ -35,7 +36,7 @@ export default function FramedCapture({
           href={screenshot.src}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="View the current device preview at full resolution in a new tab"
+          aria-label={fullImageLabel}
         >
           View Full Image <span aria-hidden="true">↗</span>
         </a>

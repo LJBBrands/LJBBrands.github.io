@@ -1290,6 +1290,22 @@ summary::-webkit-details-marker {
   max-width: 850px;
   margin-inline: auto;
 }
+.duo-screen-comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.92fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  max-width: 980px;
+  margin-inline: auto;
+}
+@media (max-width: 639px) {
+  .duo-screen-comparison {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .duo-screen-comparison > :first-child {
+    width: min(100%, 230px);
+    margin-inline: auto;
+  }
+}
 .framed-capture__stage {
   display: flex;
   align-items: center;

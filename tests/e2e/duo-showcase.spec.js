@@ -216,28 +216,54 @@ test("loads authentic Duo captures in the official open and closed product frame
   const spacesViews = story.getByRole("group", {
     name: "Choose an iPhone Duo Spaces view",
   });
-  for (const [label, asset] of [
-    ["Challenges", "challenges"],
-    ["Events", "events"],
+  await spacesViews
+    .getByRole("button", { name: "Challenges", exact: true })
+    .press("Enter");
+  const comparison = story.getByRole("group", {
+    name: "Challenges screen comparison",
+  });
+  await expect(comparison.getByRole("img")).toHaveCount(2);
+  for (const [screen, asset] of [
+    ["cover", "challenges-cover-879"],
+    ["inside", "challenges-inside-1280"],
   ]) {
-    await spacesViews
-      .getByRole("button", { name: label, exact: true })
-      .press("Enter");
-    const image = story.getByRole("img");
+    const image = comparison.locator(`img[src$="/${asset}.webp"]`);
     await image.scrollIntoViewIfNeeded();
     await expect
       .poll(() =>
         image.evaluate((node) => node.complete && node.naturalWidth > 0),
       )
       .toBe(true);
-    await expect(image).toHaveAttribute(
-      "src",
-      new RegExp(`iphone-duo-official-2026-12-21/${asset}-cover-879\\.webp$`),
-    );
     await expect(
-      story.getByRole("group", { name: "Choose an iPhone Duo screen" }),
-    ).toHaveCount(0);
+      comparison.getByRole("link", {
+        name: new RegExp(`View the ${screen} screen`),
+      }),
+    ).toHaveAttribute(
+      "href",
+      new RegExp(`iphone-duo-official-2026-12-21/${asset}\\.webp$`),
+    );
   }
+  await expect(
+    story.getByRole("group", { name: "Choose an iPhone Duo screen" }),
+  ).toHaveCount(0);
+
+  await spacesViews
+    .getByRole("button", { name: "Events", exact: true })
+    .press("Enter");
+  const events = story.getByRole("img");
+  await events.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      events.evaluate((node) => node.complete && node.naturalWidth > 0),
+    )
+    .toBe(true);
+  await expect(events).toHaveAttribute(
+    "src",
+    /iphone-duo-official-2026-12-21\/events-cover-879\.webp$/,
+  );
+  await expect(
+    story.getByRole("group", { name: "Choose an iPhone Duo screen" }),
+  ).toHaveCount(0);
   await features.getByRole("button", { name: "Home", exact: true }).click();
   await story
     .getByRole("button", { name: "Profile Studio", exact: true })
