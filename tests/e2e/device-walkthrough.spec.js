@@ -52,6 +52,7 @@ test("scrolling through the four device sections updates the sticky navigation",
 test("Challenges, Lounges, and Events comparisons are visible in the Duo scroll", async ({
   page,
 }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [390, 820, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/#iphone-duo");
@@ -111,6 +112,25 @@ test("Challenges, Lounges, and Events comparisons are visible in the Duo scroll"
         (el) => el.getBoundingClientRect().top + window.scrollY,
       ),
     ).toBeGreaterThan(lastBottom);
+    await chapter
+      .getByLabel("More iPhone Duo screens", { exact: true })
+      .press("Enter");
+    const { homeWidth, studio, colors } = await chapter.evaluate((section) => {
+      const bounds = (name) =>
+        section
+          .querySelector(`img[src$="/${name}-inside-1280.webp"]`)
+          .getBoundingClientRect();
+
+      return {
+        homeWidth: bounds("home").width,
+        studio: bounds("studio").toJSON(),
+        colors: bounds("studio-colors").toJSON(),
+      };
+    });
+    expect(homeWidth).toBeGreaterThan(0);
+    expect(studio.width).toBeCloseTo(homeWidth, 0);
+    expect(colors.width).toBeCloseTo(homeWidth, 0);
+    expect(colors.top).toBeGreaterThan(studio.bottom);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
@@ -122,7 +142,7 @@ test("every existing capture is available from its device chapter", async ({
 }) => {
   await page.goto("/");
   const counts = {
-    "iPhone Air": [2, 10],
+    "iPhone Air": [2, 9],
     "iPhone Duo": [6, 14],
     "iPad Pro": [1, 4],
     "Apple Watch": [4, 4],

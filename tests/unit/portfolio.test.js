@@ -78,7 +78,7 @@ describe("public portfolio", () => {
     for (const slide of getProjectById("awy").showcase.slides) {
       expect(getSlideHeroImage(slide)).toBe(getSlideStoryImage(slide));
       expect(slide.image.src).toMatch(
-        /iphone-air-official-\d{4}-\d{2}-\d{2}\//,
+        /iphone-air-(?:official|matching-theme)-\d{4}-\d{2}-\d{2}\//,
       );
       expect(slide.image.demo).toBeUndefined();
       expect(slide.image.preview).toBe(true);
