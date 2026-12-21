@@ -4,11 +4,18 @@ function watchView(id, label, description, alt) {
     label,
     description,
     screenshot: {
-      src: `${import.meta.env.BASE_URL}projects/awy/apple-watch-2026-12-21/${id}.webp`,
-      width: 422,
-      height: 514,
+      src: `${import.meta.env.BASE_URL}projects/awy/apple-watch-ultra-4-2026-12-21/${id}-620.webp`,
+      srcSet: [310, 620]
+        .map(
+          (width) =>
+            `${import.meta.env.BASE_URL}projects/awy/apple-watch-ultra-4-2026-12-21/${id}-${width}.webp ${width}w`,
+        )
+        .join(", "),
+      sizes: "(max-width: 767px) 190px, 225px",
+      width: 620,
+      height: 940,
       alt,
-      label: `${label} · Apple Watch · Development Preview`,
+      label: `${label} · Apple Watch Ultra 4 · Development Preview`,
     },
   };
 }

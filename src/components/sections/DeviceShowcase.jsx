@@ -1,94 +1,91 @@
-import { useState } from "react";
-import ProductStory from "./ProductStory";
-import DuoShowcase from "./DuoShowcase";
+import DevicePicker from "../DevicePicker";
 import FramedCapture from "../FramedCapture";
-import { ipadViews } from "../../data/awyIpadMedia";
-import { watchViews } from "../../data/awyWatchMedia";
+import ProductMedia from "../ProductMedia";
+import { deviceChapters } from "../../data/awyWalkthrough";
 
-export default function DeviceShowcase({ theme, device }) {
-  const [ipadView, setIpadView] = useState(ipadViews[0]);
-  const [watchView, setWatchView] = useState(watchViews[0]);
-
+function WalkthroughImage({ view }) {
+  const { label, screenshot, shape } = view;
   return (
-    <div id="device-showcase" className="device-showcase">
-      <div id="showcase-air" hidden={device !== "air"}>
-        <ProductStory theme={theme} />
-      </div>
-      <div id="showcase-duo" hidden={device !== "duo"}>
-        <DuoShowcase theme={theme} />
-      </div>
-      <section
-        className="duo-story glass-panel"
-        aria-label="Awy on iPad Pro"
-        hidden={device !== "ipad"}
-      >
-        <div
-          className="duo-feature-picker"
-          role="group"
-          aria-label="Choose an iPad Pro view"
+    <div className={`walkthrough-image walkthrough-image--${shape}`}>
+      {shape === "air" ? (
+        <>
+          <ProductMedia screenshot={screenshot} size="hero" caption />
+          <a
+            className="framed-capture__full"
+            href={screenshot.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View iPhone Air ${label} at full size in a new tab`}
+          >
+            View Full Image <span aria-hidden="true">↗</span>
+          </a>
+        </>
+      ) : (
+        <FramedCapture
+          screenshot={screenshot}
+          fullImageLabel={`View ${label}: ${screenshot.label} at full size in a new tab`}
+        />
+      )}
+    </div>
+  );
+}
+
+export default function DeviceShowcase() {
+  return (
+    <div className="device-walkthrough">
+      <DevicePicker />
+      {deviceChapters.map(({ id, name, summary, featured, more }) => (
+        <section
+          className="device-chapter"
+          id={id}
+          key={id}
+          aria-labelledby={`${id}-heading`}
         >
-          {ipadViews.map((view) => (
-            <button
-              key={view.id}
-              type="button"
-              aria-pressed={view.id === ipadView.id}
-              aria-controls="ipad-view"
-              onClick={() => setIpadView(view)}
-            >
-              {view.label}
-            </button>
-          ))}
-        </div>
-        <div id="ipad-view" className="duo-story__content">
-          <div className="duo-story__copy">
-            <p className="story-kicker" style={{ color: theme.accent }}>
-              Awy on iPad Pro
-            </p>
-            <h2>{ipadView.label} on iPad Pro</h2>
-            <p className="story-chapter__description">{ipadView.description}</p>
+          <div className="device-chapter__intro">
+            <h3 id={`${id}-heading`}>{name}</h3>
+            <p>{summary}</p>
           </div>
-          <div className="duo-screen">
-            <FramedCapture key={ipadView.id} screenshot={ipadView.screenshot} />
+          <div
+            className={`device-chapter__stage device-chapter__stage--${id}`}
+            role="group"
+            aria-label={
+              id === "iphone-duo"
+                ? "Challenges screen comparison"
+                : `${name} featured screen`
+            }
+          >
+            {featured.map((view) => (
+              <WalkthroughImage key={view.screenshot.src} view={view} />
+            ))}
           </div>
-        </div>
-      </section>
-      <section
-        className="duo-story glass-panel"
-        aria-label="Awy on Apple Watch"
-        hidden={device !== "watch"}
-      >
-        <div
-          className="duo-feature-picker"
-          role="group"
-          aria-label="Choose an Apple Watch view"
-        >
-          {watchViews.map((view) => (
-            <button
-              key={view.id}
-              type="button"
-              aria-pressed={view.id === watchView.id}
-              aria-controls="watch-view"
-              onClick={() => setWatchView(view)}
-            >
-              {view.label}
-            </button>
-          ))}
-        </div>
-        <div id="watch-view" className="duo-story__content">
-          <div className="duo-story__copy">
-            <h2>{watchView.label} on Apple Watch</h2>
-            <p className="story-chapter__description">
-              {watchView.description}
-            </p>
-          </div>
-          <div className="watch-preview">
-            <FramedCapture
-              key={watchView.id}
-              screenshot={watchView.screenshot}
-            />
-          </div>
-        </div>
-      </section>
+          <details className="device-chapter__more">
+            <summary aria-label={`More ${name} screens`}>More screens</summary>
+            <div className="device-chapter__gallery">
+              {more.map((view) =>
+                view.screens ? (
+                  <section
+                    key={view.label}
+                    className="device-chapter__pair"
+                    aria-label={`${view.label} screen comparison`}
+                  >
+                    <h4>{view.label}</h4>
+                    <div className="device-chapter__stage device-chapter__stage--iphone-duo">
+                      {view.screens.map((screen) => (
+                        <WalkthroughImage
+                          key={screen.screenshot.src}
+                          view={screen}
+                        />
+                      ))}
+                    </div>
+                  </section>
+                ) : (
+                  <WalkthroughImage key={view.screenshot.src} view={view} />
+                ),
+              )}
+            </div>
+          </details>
+        </section>
+      ))}
     </div>
   );
 }

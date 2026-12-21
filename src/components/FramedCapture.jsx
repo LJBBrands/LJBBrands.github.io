@@ -4,6 +4,7 @@ export default function FramedCapture({
   screenshot,
   priority = false,
   showFullImage = true,
+  caption = true,
   fullImageLabel = "View the current device preview at full resolution in a new tab",
 }) {
   const [failed, setFailed] = useState(false);
@@ -29,7 +30,9 @@ export default function FramedCapture({
           />
         )}
       </div>
-      <figcaption className="device-caption">{screenshot.label}</figcaption>
+      {caption ? (
+        <figcaption className="device-caption">{screenshot.label}</figcaption>
+      ) : null}
       {showFullImage && !failed ? (
         <a
           className="framed-capture__full"
