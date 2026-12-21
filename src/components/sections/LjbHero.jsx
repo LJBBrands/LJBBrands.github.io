@@ -1,4 +1,3 @@
-import ProductMedia from "../ProductMedia";
 import { getSlideHeroImage } from "../../data/awyProductMedia";
 import { getProjectById } from "../../data/projects";
 import { handleSectionClick } from "../../utils/scrollToSection";
@@ -49,7 +48,11 @@ export default function LjbHero() {
           />
         </div>
         <div className="visual-hero__phone">
-          <ProductMedia screenshot={home} size="hero" priority />
+          <FramedCapture
+            screenshot={{ ...home, sizes: "(max-width: 900px) 22vw, 180px" }}
+            priority
+            showFullImage={false}
+          />
         </div>
       </div>
     </section>

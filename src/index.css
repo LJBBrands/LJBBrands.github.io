@@ -1009,19 +1009,6 @@ summary::-webkit-details-marker {
   width: 22%;
 }
 
-.visual-hero__phone .device-frame--hero,
-.visual-hero__phone .device-capture--hero,
-.walkthrough-image .device-frame--hero,
-.walkthrough-image .device-capture--hero {
-  width: 100%;
-}
-
-/* The page supplies concise captions while retaining sample-data labels. */
-.visual-hero__phone figcaption,
-.walkthrough-image--air .device-stage > figcaption {
-  display: none;
-}
-
 .framed-capture img {
   display: block;
   width: 100%;
