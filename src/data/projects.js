@@ -32,7 +32,7 @@ const spacesOverview = airShot(
   "Spaces — Find Your Community",
   "Awy Spaces on iPhone Air with Live on Awy and cards for Lounges, Ripple, Challenges, and Events",
   "Community",
-  "iphone-air-2026-12-18",
+  "iphone-air-2026-12-21",
 );
 
 const homeOverview = airShot(
@@ -40,7 +40,7 @@ const homeOverview = airShot(
   "Home — Your Space",
   "Awy Home (Your Space) on iPhone Air with Profile, Connections, Statistics, Profile Studio, Notification Hub, and New Canvas Post",
   "Home",
-  "iphone-air-2026-12-18",
+  "iphone-air-2026-12-21",
 );
 
 /*

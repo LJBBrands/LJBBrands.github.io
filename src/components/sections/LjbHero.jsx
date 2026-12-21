@@ -7,6 +7,7 @@ import { brandLine, platformRoadmap } from "../../data/awyContent";
 import { duoFeatures } from "../../data/awyDuoMedia";
 import FramedCapture from "../FramedCapture";
 import { ipadViews } from "../../data/awyIpadMedia";
+import { watchViews } from "../../data/awyWatchMedia";
 
 export default function LjbHero({ theme, device }) {
   const slides = getProjectById("awy").showcase.slides;
@@ -84,6 +85,15 @@ export default function LjbHero({ theme, device }) {
             priority
             showFullImage={false}
           />
+        ) : null}
+        {device === "watch" ? (
+          <div className="watch-preview">
+            <FramedCapture
+              screenshot={watchViews[0].screenshot}
+              priority
+              showFullImage={false}
+            />
+          </div>
         ) : null}
         {device === "air" ? (
           <div
