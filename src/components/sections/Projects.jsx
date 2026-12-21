@@ -1,31 +1,24 @@
 import DeviceShowcase from "./DeviceShowcase";
-import SectionHeader from "../SectionHeader";
 import { brandStoryLine } from "../../data/awyContent";
 
-export default function Projects({ theme }) {
+export default function Projects() {
   return (
-    <section
-      id="projects"
-      className="mx-auto max-w-6xl scroll-mt-24 pb-16 sm:pb-20"
-    >
-      <SectionHeader theme={theme} title="Here’s What Connection Looks Like." />
+    <section id="projects" aria-labelledby="devices-heading">
+      <div className="product-intro site-width">
+        <h2 id="devices-heading">Here’s What Connection Looks Like.</h2>
+        <p>A look at Awy in development, from your phone to your wrist.</p>
+      </div>
 
       <DeviceShowcase />
+
       <section className="brand-story" aria-labelledby="brand-story-heading">
-        <h3 id="brand-story-heading">{brandStoryLine}</h3>
-        <div className="product-principles">
-          <div>
-            <h4>Real Connections</h4>
-            <p>Awy is built around the people you choose.</p>
-          </div>
-          <div>
-            <h4>Chronological by Design</h4>
-            <p>See posts in the order they were shared.</p>
-          </div>
-          <div>
-            <h4>Your Consent. Your Choice.</h4>
-            <p>Separate choices for messaging and personal spaces.</p>
-          </div>
+        <div className="site-width">
+          <h2 id="brand-story-heading">{brandStoryLine}</h2>
+          <p>
+            Awy is built around Connections. See posts in the order they’re
+            shared, and choose separately who can message you and who can access
+            your personal spaces.
+          </p>
         </div>
       </section>
     </section>

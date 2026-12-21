@@ -36,7 +36,7 @@ test("scrolling through the four device sections updates the sticky navigation",
           .top,
       };
     }, id);
-    expect(bounds.navTop).toBeGreaterThan(bounds.headerBottom);
+    expect(bounds.navTop).toBeGreaterThanOrEqual(bounds.headerBottom);
     expect(bounds.sectionTop).toBeGreaterThanOrEqual(bounds.navBottom);
   }
 
@@ -49,45 +49,69 @@ test("scrolling through the four device sections updates the sticky navigation",
   ).toHaveAttribute("aria-current", "location");
 });
 
-test("the folded and unfolded Challenges screenshots stay together at every width", async ({
+test("Challenges, Lounges, and Events comparisons are visible in the Duo scroll", async ({
   page,
 }) => {
   for (const width of [390, 820, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/#iphone-duo");
-    const pair = page.getByRole("group", {
-      name: "Challenges screen comparison",
+    const chapter = page.getByRole("region", {
+      name: "iPhone Duo",
+      exact: true,
     });
-    const images = pair.getByRole("img");
-    await expect(images).toHaveCount(2);
-    const [cover, inside] = await images.all();
-    await expect(cover).toHaveAttribute("src", /challenges-cover-879\.webp$/);
-    await expect(inside).toHaveAttribute(
-      "src",
-      /challenges-inside-1280\.webp$/,
-    );
-    for (const image of [cover, inside]) {
-      await image.scrollIntoViewIfNeeded();
-      await expect
-        .poll(() => image.evaluate((el) => el.complete && el.naturalWidth > 0))
-        .toBe(true);
+    const extra = chapter.locator("details");
+    await expect(extra).not.toHaveAttribute("open");
+    let lastBottom = 0;
+    for (const [label, asset] of [
+      ["Challenges", "challenges"],
+      ["Lounges", "lounges"],
+      ["Events", "events"],
+    ]) {
+      const pair = chapter.getByRole("region", {
+        name: `${label} screen comparison`,
+      });
+      await expect(pair.getByRole("img")).toHaveCount(2);
+      const [cover, inside] = await pair.getByRole("img").all();
+      for (const [image, screen, size] of [
+        [cover, "Cover Screen", "cover-879"],
+        [inside, "Inside Screen", "inside-1280"],
+      ]) {
+        const path = new RegExp(`${asset}-${size}\\.webp$`);
+        await expect(image).toHaveAttribute("src", path);
+        await image.scrollIntoViewIfNeeded();
+        await expect
+          .poll(() =>
+            image.evaluate((el) => el.complete && el.naturalWidth > 0),
+          )
+          .toBe(true);
+        await expect(
+          pair.getByRole("link", { name: new RegExp(screen) }),
+        ).toHaveAttribute("href", path);
+      }
+      const [left, right] = await Promise.all([
+        cover.boundingBox(),
+        inside.boundingBox(),
+      ]);
+      if (width === 390) {
+        expect(right.y).toBeGreaterThan(left.y + left.height);
+      } else {
+        expect(right.x).toBeGreaterThan(left.x + left.width);
+      }
+      const { top, bottom } = await pair.evaluate((el) => ({
+        top: el.getBoundingClientRect().top + window.scrollY,
+        bottom: el.getBoundingClientRect().bottom + window.scrollY,
+      }));
+      expect(top).toBeGreaterThanOrEqual(lastBottom);
+      lastBottom = bottom;
     }
-    const left = await cover.boundingBox();
-    const right = await inside.boundingBox();
-    if (width === 390) {
-      expect(right.y).toBeGreaterThan(left.y);
-    } else {
-      expect(right.x).toBeGreaterThan(left.x + left.width);
-    }
+    expect(
+      await extra.evaluate(
+        (el) => el.getBoundingClientRect().top + window.scrollY,
+      ),
+    ).toBeGreaterThan(lastBottom);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
-    await expect(
-      pair.getByRole("link", { name: /Cover Screen/ }),
-    ).toHaveAttribute("href", /challenges-cover-879\.webp$/);
-    await expect(
-      pair.getByRole("link", { name: /Inside Screen/ }),
-    ).toHaveAttribute("href", /challenges-inside-1280\.webp$/);
   }
 });
 
@@ -96,49 +120,28 @@ test("every existing capture is available from its device chapter", async ({
 }) => {
   await page.goto("/");
   const counts = {
-    "iPhone Air": 10,
-    "iPhone Duo": 14,
-    "iPad Pro": 4,
-    "Apple Watch": 4,
+    "iPhone Air": [2, 10],
+    "iPhone Duo": [6, 14],
+    "iPad Pro": [1, 4],
+    "Apple Watch": [4, 4],
   };
   for (const [name] of devices) {
+    const [featured, total] = counts[name];
     const section = page.getByRole("region", { name, exact: true });
     const extra = section.getByLabel(`More ${name} screens`, { exact: true });
-    await expect(section.getByRole("img")).toHaveCount(
-      name === "iPhone Duo" ? 2 : 1,
-    );
-    await extra.press("Enter");
+    await expect(section.getByRole("img")).toHaveCount(featured);
+    if (featured !== total) await extra.press("Enter");
+
     const images = section.getByRole("img");
-    await expect(images).toHaveCount(counts[name]);
-    if (name === "iPhone Duo") {
-      for (const [label, asset] of [
-        ["Lounges", "lounges"],
-        ["Events", "events"],
-      ]) {
-        const pair = section.getByRole("region", {
-          name: `${label} screen comparison`,
-        });
-        await expect(pair.getByRole("img")).toHaveCount(2);
-        await expect(pair.getByRole("img").nth(0)).toHaveAttribute(
-          "src",
-          new RegExp(`${asset}-cover-879\\.webp$`),
-        );
-        await expect(pair.getByRole("img").nth(1)).toHaveAttribute(
-          "src",
-          new RegExp(`${asset}-inside-1280\\.webp$`),
-        );
-      }
-    }
+    await expect(images).toHaveCount(total);
     for (const image of await images.all()) {
       await image.scrollIntoViewIfNeeded();
       await expect
         .poll(() => image.evaluate((el) => el.complete && el.naturalWidth > 0))
         .toBe(true);
     }
-    await extra.press("Enter");
-    await expect(section.getByRole("img")).toHaveCount(
-      name === "iPhone Duo" ? 2 : 1,
-    );
+    if (featured !== total) await extra.press("Enter");
+    await expect(section.getByRole("img")).toHaveCount(featured);
   }
 });
 
@@ -150,9 +153,6 @@ test("all four Apple Watch captures use the official Ultra 4 frame", async ({
     name: "Apple Watch",
     exact: true,
   });
-  await chapter
-    .getByLabel("More Apple Watch screens", { exact: true })
-    .press("Enter");
   for (const name of ["home", "presence", "notifications", "pings"]) {
     const image = chapter.locator(`img[src$="/${name}-620.webp"]`);
     await image.scrollIntoViewIfNeeded();

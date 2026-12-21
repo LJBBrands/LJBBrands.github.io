@@ -35,11 +35,7 @@ export default function DevicePicker() {
   }, []);
 
   return (
-    <nav
-      ref={bar}
-      className="device-picker glass-panel"
-      aria-label="Explore by device"
-    >
+    <nav ref={bar} className="device-picker" aria-label="Explore by device">
       {deviceChapters.map(({ id, name }) => (
         <a
           key={id}

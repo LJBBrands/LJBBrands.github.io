@@ -16,9 +16,10 @@ const airViews = ["home", "community", "private-connection", "canvas", "ripple"]
       : [{ label: slide.eyebrow, screenshot: getSlideStoryImage(slide) }],
   );
 
-const duoChallenge = duoFeatures
-  .find((feature) => feature.id === "spaces")
-  .views.find((view) => view.id === "challenges");
+const duoSpaces = duoFeatures.find((feature) => feature.id === "spaces");
+const duoFeaturedViews = ["challenges", "lounges", "events"].map((id) =>
+  duoSpaces.views.find((view) => view.id === id),
+);
 
 function duoScreens(view, label) {
   return Object.entries(view.screens).map(([screen, screenshot]) => ({
@@ -29,7 +30,7 @@ function duoScreens(view, label) {
 }
 const duoViews = duoFeatures.flatMap((feature) =>
   feature.views
-    .filter((view) => view !== duoChallenge)
+    .filter((view) => !duoFeaturedViews.includes(view))
     .map((view) => {
       const label = view.id === "overview" ? feature.label : view.label;
       const screens = duoScreens(view, label);
@@ -37,41 +38,50 @@ const duoViews = duoFeatures.flatMap((feature) =>
     }),
 );
 
+const airFeatured = ["Home", "Spaces"].map((label) =>
+  airViews.find((view) => view.label === label),
+);
+
 export const deviceChapters = [
   {
     id: "iphone-air",
     name: "iPhone Air",
+    headline: "Your Space. And room to explore.",
     summary:
-      "Find a Lounge, catch up on conversations, or share something of your own.",
-    featured: [
-      { ...airViews.find((view) => view.label === "Spaces"), shape: "air" },
-    ],
+      "Start at Home. Head to Spaces to discover Lounges, Ripple, Challenges, and Events.",
+    featured: airFeatured.map((view) => ({ ...view, shape: "air" })),
     more: airViews
-      .filter((view) => view.label !== "Spaces")
+      .filter((view) => !airFeatured.includes(view))
       .map((view) => ({ ...view, shape: "air" })),
   },
   {
     id: "iphone-duo",
     name: "iPhone Duo",
+    headline: "Open up to a wider view.",
     summary:
-      "Open your Duo to see more of Challenges at once, with three Learn cards side by side.",
-    featured: duoScreens(duoChallenge, "Challenges"),
+      "See how Challenges, Lounges, and Events adapt from the cover screen to the inside screen.",
+    comparisons: duoFeaturedViews.map((view) => ({
+      label: view.label,
+      description: view.description,
+      screens: duoScreens(view, view.label),
+    })),
     more: duoViews,
   },
   {
     id: "ipad-pro",
     name: "iPad Pro",
+    headline: "More of Home at a glance.",
     summary:
-      "Keep Your Space, Notification Hub, and Canvas in view on the larger screen.",
+      "Your Profile and Notification Hub sit beside Bookmarks, Archive, and Canvas.",
     featured: [{ ...ipadViews[0], shape: "landscape" }],
     more: ipadViews.slice(1).map((view) => ({ ...view, shape: "landscape" })),
   },
   {
     id: "apple-watch",
     name: "Apple Watch",
+    headline: "Awy at a glance.",
     summary:
-      "Check notifications and Pings, or change how you appear, right from your wrist.",
-    featured: [{ ...watchViews[0], shape: "watch" }],
-    more: watchViews.slice(1).map((view) => ({ ...view, shape: "watch" })),
+      "Check Notifications and Pings or update your Presence from your wrist.",
+    featured: watchViews.map((view) => ({ ...view, shape: "watch" })),
   },
 ];

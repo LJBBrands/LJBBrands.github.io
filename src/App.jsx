@@ -1,7 +1,5 @@
 import { useEffect } from "react";
-import AtmosphereBackground from "./components/AtmosphereBackground";
 import SiteNav from "./components/SiteNav";
-import Contact from "./components/sections/Contact";
 import LjbHero from "./components/sections/LjbHero";
 import Interest from "./components/sections/Interest";
 import Questions from "./components/sections/Questions";
@@ -23,24 +21,17 @@ export default function App() {
   }, []);
 
   return (
-    <div className="site-shell min-h-screen text-white">
+    <div className="site-shell">
       <div id="site-content">
-        <AtmosphereBackground theme={ljbTheme} />
-
         <SiteNav theme={ljbTheme} />
-
         <div id="site-main">
-          <main className="relative px-5 py-6 sm:px-8 lg:px-10">
-            <LjbHero theme={ljbTheme} />
-            <Projects theme={ljbTheme} />
-            <Questions theme={ljbTheme} />
-            <Interest theme={ljbTheme} />
-            <Contact theme={ljbTheme} />
+          <main>
+            <LjbHero />
+            <Projects />
+            <Questions />
+            <Interest />
           </main>
-
-          <div className="site-end relative px-5 pb-6 sm:px-8 lg:px-10">
-            <SiteFooter theme={ljbTheme} />
-          </div>
+          <SiteFooter />
         </div>
       </div>
     </div>
