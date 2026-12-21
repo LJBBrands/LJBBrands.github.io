@@ -1,5 +1,5 @@
 function capture(view, label, alt) {
-  const base = `${import.meta.env.BASE_URL}projects/awy/ipad-pro-2026-12-18/${view}`;
+  const base = `${import.meta.env.BASE_URL}projects/awy/ipad-pro-2026-12-21/${view}`;
 
   return {
     src: `${base}-1200.webp`,
@@ -32,6 +32,28 @@ export const ipadViews = [
       "spaces",
       "Spaces",
       "Awy Spaces on iPad Pro in landscape, with a wide Live on Awy panel and two columns of Lounges, Ripple, Challenges and Events cards",
+    ),
+  },
+  {
+    id: "studio",
+    label: "Profile Studio",
+    description:
+      "Adjust your Profile on the left and see how it looks in Appearance Preview on the right.",
+    screenshot: capture(
+      "studio",
+      "Profile Studio",
+      "Awy Profile Studio on iPad Pro in landscape, with Profile, Backdrop, and Colors tabs above Profile controls and the side-by-side Appearance Preview",
+    ),
+  },
+  {
+    id: "strings",
+    label: "Strings",
+    description:
+      "Find your private conversations with search and filters, or start a New String.",
+    screenshot: capture(
+      "strings",
+      "Strings",
+      "Awy Strings on iPad Pro in landscape, with search and filters, an empty Recent list, and a New String button",
     ),
   },
 ];

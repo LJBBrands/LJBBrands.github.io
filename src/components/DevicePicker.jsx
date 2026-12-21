@@ -2,6 +2,7 @@ const devices = [
   { id: "air", label: "iPhone Air" },
   { id: "duo", label: "iPhone Duo" },
   { id: "ipad", label: "iPad Pro" },
+  { id: "watch", label: "Apple Watch" },
 ];
 
 export default function DevicePicker({ device, onSelect }) {
