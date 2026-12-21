@@ -1,12 +1,12 @@
 import { useState } from "react";
-import SectionHeader from "../SectionHeader";
+import { platformRoadmap } from "../../data/awyContent";
 import { PUBLIC_EMAIL } from "../../data/contact";
 import { FORMSPREE_ENDPOINT, interestOptions } from "../../data/interest";
 
 const inputClass =
   "mt-2 w-full rounded-xl border border-white/20 bg-black/40 px-4 py-3 text-base text-white focus:border-white/70 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-white/70";
 
-export default function Interest({ theme }) {
+export default function Interest() {
   const [intent, setIntent] = useState("waitlist");
   const [status, setStatus] = useState("idle");
   const option = interestOptions.find((item) => item.id === intent);
@@ -44,15 +44,13 @@ export default function Interest({ theme }) {
     <section
       id="get-involved"
       aria-labelledby="interest-heading"
-      className="mx-auto max-w-6xl scroll-mt-24 pb-16 sm:pb-20"
+      className="site-width site-section"
     >
-      <SectionHeader
-        theme={theme}
-        kicker="Get Involved"
-        title="Be Part of What’s Next."
-        titleId="interest-heading"
-        description="Awy is in development. Register your interest, request updates, or start a conversation about supporting what comes next."
-      />
+      <div className="interest-intro">
+        <h2 id="interest-heading">Be Part of What’s Next.</h2>
+        <p className="availability-note">External beta isn’t available yet.</p>
+        <p className="platform-roadmap">{platformRoadmap}</p>
+      </div>
       <div className="glass-panel interest-panel p-5 sm:p-8">
         <fieldset disabled={status === "sending"}>
           <legend className="mb-3 text-base font-medium">
@@ -196,7 +194,7 @@ export default function Interest({ theme }) {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="mt-6 inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-6 py-3 text-base font-medium text-black"
+                className="story-cta mt-6"
               >
                 {status === "sending" ? "Sending…" : "Submit Request"}
               </button>

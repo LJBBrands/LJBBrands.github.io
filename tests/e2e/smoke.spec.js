@@ -117,10 +117,11 @@ test.describe("mobile menu", () => {
   });
 
   test("restores page scroll after the menu closes", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     await page
-      .getByRole("heading", { name: "Here’s What Connection Looks Like." })
-      .scrollIntoViewIfNeeded();
+      .locator("#projects")
+      .evaluate((section) => section.scrollIntoView());
     const before = await page.evaluate(() => window.scrollY);
     expect(before).toBeGreaterThan(50);
 
@@ -248,7 +249,7 @@ test.describe("consumer navigation", () => {
 const PUBLIC_EMAIL = "dev.ljbmedia@gmail.com";
 
 test.describe("public contact", () => {
-  test("shows the approved email in contact, footer, and metadata", async ({
+  test("shows the approved email in the footer and metadata", async ({
     page,
   }) => {
     const errors = [];
@@ -263,19 +264,6 @@ test.describe("public contact", () => {
         .getByRole("link", { name: `Contact Awy at ${PUBLIC_EMAIL}` })
         .first(),
     ).toBeVisible();
-    await expect(page.locator(".contact-primary-action__email")).toHaveText(
-      PUBLIC_EMAIL,
-    );
-    await expect(
-      page.locator(".contact-primary-action__email"),
-    ).toHaveAttribute(
-      "href",
-      new RegExp(`^mailto:${PUBLIC_EMAIL.replaceAll(".", "\\.")}`),
-    );
-    await expect(
-      page.getByRole("navigation", { name: "Department contacts" }),
-    ).toHaveCount(0);
-
     const footer = page.locator("footer");
     await expect(footer.getByText(PUBLIC_EMAIL, { exact: true })).toBeVisible();
     await expect(

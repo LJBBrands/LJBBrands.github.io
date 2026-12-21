@@ -78,11 +78,9 @@ export default function SiteNav({ theme }) {
 
   return (
     <header
-      className={`site-header fixed inset-x-0 top-0 z-50 ${
-        scrolled || open ? "site-header--active" : ""
-      }`}
+      className={`site-header ${scrolled || open ? "site-header--active" : ""}`}
     >
-      <div className="glass-panel site-header__bar mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-6">
+      <div className="site-width site-header__bar flex items-center justify-between gap-4">
         <a
           href="#top"
           onClick={onNavClick("#top")}
@@ -92,9 +90,9 @@ export default function SiteNav({ theme }) {
           <img
             src={`${import.meta.env.BASE_URL}projects/awy/awy-app-icon-v3.webp`}
             alt=""
-            width={40}
-            height={40}
-            className="h-10 w-10 shrink-0 rounded-xl"
+            width={32}
+            height={32}
+            className="h-8 w-8 shrink-0 rounded-[0.625rem]"
           />
           <span className="truncate text-sm font-medium tracking-tight text-white/92 sm:text-base">
             Awy
@@ -107,7 +105,7 @@ export default function SiteNav({ theme }) {
               key={item.href}
               href={item.href}
               onClick={onNavClick(item.href)}
-              className="inline-flex min-h-[44px] items-center rounded-full px-3 py-2 text-sm text-white/68 transition hover:bg-white/5 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgba(184,167,255,0.85)]"
+              className="inline-flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm text-white/68 transition hover:bg-white/5 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgba(184,167,255,0.85)]"
             >
               {item.label}
             </a>
