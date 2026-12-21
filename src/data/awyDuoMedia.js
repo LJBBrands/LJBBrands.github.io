@@ -4,6 +4,7 @@ const captureDates = {
   "spaces-cover": "2026-12-21",
   "spaces-inside": "2026-12-21",
   "challenges-cover": "2026-12-21",
+  "challenges-inside": "2026-12-21",
   "events-cover": "2026-12-21",
   "lounges-cover": "2026-12-18",
   "studio-inside": "2026-12-21",
@@ -130,12 +131,18 @@ export const duoFeatures = [
         title: "Challenges at Your Pace",
         description:
           "See your progress and browse challenges such as First Ripple.",
-        detail: "The development preview shows the Learn category.",
+        detail: "The inside screen shows three Learn challenges at a glance.",
+        compareScreens: true,
         screens: {
           cover: capture(
             "challenges-cover",
             "cover",
             "Awy Challenges on the iPhone Duo cover screen, with Your Progress, the Learn category, and the First Ripple challenge",
+          ),
+          inside: capture(
+            "challenges-inside",
+            "inside",
+            "Awy Challenges on the unfolded iPhone Duo, with Your Progress above three Learn challenge cards: First Ripple, A Canvas Thought, and Find and Join a Lounge",
           ),
         },
       },

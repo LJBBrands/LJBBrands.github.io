@@ -77,7 +77,7 @@ export default function DuoShowcase({ theme }) {
             ))}
           </div>
         ) : null}
-        {Object.keys(view.screens).length > 1 ? (
+        {!view.compareScreens && Object.keys(view.screens).length > 1 ? (
           <div
             className="duo-screen-picker"
             role="group"
@@ -104,9 +104,29 @@ export default function DuoShowcase({ theme }) {
             ))}
           </div>
         ) : null}
-        <div id="duo-screen" className={`duo-screen duo-screen--${screen}`}>
-          <FramedCapture key={screenshot.src} screenshot={screenshot} />
-        </div>
+        {view.compareScreens ? (
+          <div
+            id="duo-screen"
+            className="duo-screen-comparison"
+            role="group"
+            aria-label={`${view.label} screen comparison`}
+          >
+            <FramedCapture
+              key={view.screens.cover.src}
+              screenshot={view.screens.cover}
+              fullImageLabel="View the cover screen at full resolution in a new tab"
+            />
+            <FramedCapture
+              key={view.screens.inside.src}
+              screenshot={view.screens.inside}
+              fullImageLabel="View the inside screen at full resolution in a new tab"
+            />
+          </div>
+        ) : (
+          <div id="duo-screen" className={`duo-screen duo-screen--${screen}`}>
+            <FramedCapture key={screenshot.src} screenshot={screenshot} />
+          </div>
+        )}
         <p
           className="duo-selection-status"
           role="status"
@@ -115,7 +135,11 @@ export default function DuoShowcase({ theme }) {
         >
           {feature.label}
           {view.id !== "overview" ? ` · ${view.label}` : ""} ·{" "}
-          {screen === "inside" ? "Inside Screen" : "Cover Screen"}
+          {view.compareScreens
+            ? "Cover Screen and Inside Screen"
+            : screen === "inside"
+              ? "Inside Screen"
+              : "Cover Screen"}
         </p>
       </div>
     </section>
