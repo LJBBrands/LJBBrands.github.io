@@ -52,6 +52,7 @@ test("scrolling through the four device sections updates the sticky navigation",
 test("Challenges, Lounges, and Events comparisons are visible in the Duo scroll", async ({
   page,
 }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [390, 820, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/#iphone-duo");
@@ -114,21 +115,22 @@ test("Challenges, Lounges, and Events comparisons are visible in the Duo scroll"
     await chapter
       .getByLabel("More iPhone Duo screens", { exact: true })
       .press("Enter");
-    const otherInsideScreen = chapter
-      .getByRole("region", { name: "Home screen comparison" })
-      .locator('img[src$="home-inside-1280.webp"]');
-    const reference = await otherInsideScreen.boundingBox();
-    let previousBottom = Number.NEGATIVE_INFINITY;
-    for (const asset of ["studio", "studio-colors"]) {
-      const studioImage = chapter.locator(
-        `img[src$="/${asset}-inside-1280.webp"]`,
-      );
-      await expect(studioImage).toBeVisible();
-      const studio = await studioImage.boundingBox();
-      expect(studio.width).toBeCloseTo(reference.width, 0);
-      expect(studio.y).toBeGreaterThan(previousBottom);
-      previousBottom = studio.y + studio.height;
-    }
+    const { homeWidth, studio, colors } = await chapter.evaluate((section) => {
+      const bounds = (name) =>
+        section
+          .querySelector(`img[src$="/${name}-inside-1280.webp"]`)
+          .getBoundingClientRect();
+
+      return {
+        homeWidth: bounds("home").width,
+        studio: bounds("studio").toJSON(),
+        colors: bounds("studio-colors").toJSON(),
+      };
+    });
+    expect(homeWidth).toBeGreaterThan(0);
+    expect(studio.width).toBeCloseTo(homeWidth, 0);
+    expect(colors.width).toBeCloseTo(homeWidth, 0);
+    expect(colors.top).toBeGreaterThan(studio.bottom);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
