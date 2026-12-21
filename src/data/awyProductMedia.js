@@ -5,8 +5,8 @@
  * (pre-framed). ProductMedia must NOT wrap those assets in DeviceFrame.
  * `presentation: "preframed"` is an accepted alias for the same path.
  *
- * Current device captures are screen-only. Legacy pre-framed media
- * remains supported, while hero and story may use separate assets.
+ * Screen-only captures remain supported, and hero and story may use
+ * separate assets.
  */
 
 export const AWY_PREFRAMED_PRESENTATIONS = Object.freeze([

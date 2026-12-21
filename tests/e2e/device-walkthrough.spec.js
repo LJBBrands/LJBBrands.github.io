@@ -76,7 +76,9 @@ test("Challenges, Lounges, and Events comparisons are visible in the Duo scroll"
         [cover, "Cover Screen", "cover-879"],
         [inside, "Inside Screen", "inside-1280"],
       ]) {
-        const path = new RegExp(`${asset}-${size}\\.webp$`);
+        const path = new RegExp(
+          `iphone-duo-official-2026-12-21/${asset}-${size}\\.webp$`,
+        );
         await expect(image).toHaveAttribute("src", path);
         await image.scrollIntoViewIfNeeded();
         await expect

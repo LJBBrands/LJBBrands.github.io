@@ -6,7 +6,7 @@ const captureDates = {
   "challenges-cover": "2026-12-21",
   "challenges-inside": "2026-12-21",
   "events-cover": "2026-12-21",
-  "lounges-cover": "2026-12-18",
+  "lounges-cover": "2026-12-21",
   "lounges-inside": "2026-12-21",
   "events-inside": "2026-12-21",
   "studio-inside": "2026-12-21",
@@ -118,12 +118,12 @@ export const duoFeatures = [
         title: "Find a Community. Make Yourself at Home.",
         description:
           "Browse Lounge categories and find the communities you’ve joined.",
-        detail: "The cover view shows Support Lounge and Local Hangout.",
+        detail: "The cover view shows Gaming Lounge and Support Lounge.",
         screens: {
           cover: capture(
             "lounges-cover",
             "cover",
-            "Awy Lounges on the iPhone Duo cover screen with a category selector, Your Lounges, and the joined Support Lounge and Local Hangout",
+            "Awy Lounges on the iPhone Duo cover screen with a category selector, Your Lounges, and joined cards for Gaming Lounge and Support Lounge",
           ),
           inside: capture(
             "lounges-inside",

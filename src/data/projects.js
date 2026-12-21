@@ -4,35 +4,28 @@ import { contactMailto } from "./contact";
 const projectAsset = (projectId, fileName) =>
   `${import.meta.env.BASE_URL}projects/${projectId}/${fileName}`;
 
-const airShot = (
-  name,
-  label,
-  alt,
-  group,
-  captureDirectory = "iphone-air-2026-12-09",
-) => ({
-  src: projectAsset("awy", `${captureDirectory}/${name}-840.webp`),
-  srcSet: [420, 840]
-    .map(
-      (width) =>
-        `${projectAsset("awy", `${captureDirectory}/${name}-${width}.webp`)} ${width}w`,
-    )
-    .join(", "),
-  sizes: "(max-width: 405px) 74vw, 310px",
-  label: `${label} · iPhone Air development preview`,
-  alt,
-  group,
-  width: 840,
-  height: 1824,
-  preview: true,
-});
+const airShot = (name, label, alt, group) => {
+  const directory = "iphone-air-official-2026-12-21";
+  const base = projectAsset("awy", `${directory}/${name}`);
+  return {
+    src: `${base}-840.webp`,
+    srcSet: `${base}-420.webp 420w, ${base}-840.webp 840w`,
+    sizes: "(max-width: 535px) 45vw, 225px",
+    label: `${label} · iPhone Air development preview`,
+    alt,
+    group,
+    width: 840,
+    height: 1754,
+    presentation: "device",
+    preview: true,
+  };
+};
 
 const spacesOverview = airShot(
   "spaces",
   "Spaces — Find Your Community",
   "Awy Spaces on iPhone Air with Live on Awy and cards for Lounges, Ripple, Challenges, and Events",
   "Community",
-  "iphone-air-2026-12-21",
 );
 
 const homeOverview = airShot(
@@ -40,7 +33,6 @@ const homeOverview = airShot(
   "Home — Your Space",
   "Awy Home (Your Space) on iPhone Air with Profile, Connections, Statistics, Profile Studio, Notification Hub, and New Canvas Post",
   "Home",
-  "iphone-air-2026-12-21",
 );
 
 /*
@@ -103,7 +95,6 @@ export const projects = [
                 "Lounges — Find Your Community",
                 "Awy Lounges on iPhone Air with Search, category and Create controls, joined Support Lounge and Local Hangout cards, and Featured by Awy",
                 "Community",
-                "iphone-air-2026-12-10",
               ),
             },
             {
@@ -119,7 +110,6 @@ export const projects = [
                 "Events — Design Preview · Sample Data",
                 "Awy Events on iPhone Air, labeled Design Preview · Sample Data, with fictional Harbor Quarter places, Juniper Studio, The Lantern Room and a photo-walk event",
                 "Community",
-                "iphone-air-2026-12-10",
               ),
             },
             {
@@ -135,7 +125,6 @@ export const projects = [
                 "Challenges — Design Preview · Sample Data",
                 "Awy Challenges on iPhone Air, labeled Design Preview · Sample Data, showing My Journey sample progress and Create, Connect, Learn and Unplug categories",
                 "Community",
-                "iphone-air-2026-12-10",
               ),
             },
           ],
@@ -163,7 +152,6 @@ export const projects = [
                 "Profile Studio — Your Identity and Style",
                 "Awy Profile Studio on iPhone Air with Profile, Backdrop and Colors tabs, a Robot avatar preset, and public Profile Identity fields for the iPhone Air Test account",
                 "Home",
-                "iphone-air-2026-12-10",
               ),
             },
             {
@@ -179,7 +167,6 @@ export const projects = [
                 "Profile Studio — Backdrop Gallery",
                 "Awy Profile Studio Backdrop tab on iPhone Air with rectangular theme previews including Galaxy Aurora, Nebula Violet and Orbit Blue; ordinary themes and customization labeled free, with no purchase or theme save demonstrated",
                 "Home",
-                "iphone-air-2026-12-10",
               ),
             },
           ],
@@ -200,7 +187,6 @@ export const projects = [
             "Strings — Recent Conversations",
             "Awy Strings on iPhone Air with a pending messaging request, search and filter controls, and New String button",
             "Private Connection",
-            "iphone-air-2026-12-09",
           ),
         },
         {
@@ -215,7 +201,6 @@ export const projects = [
             "Canvas — Your Expression Space",
             "Awy Home and Canvas on iPhone Air with the Express Yourself composer, media controls and an existing post; historical reactions labeled read-only",
             "Canvas",
-            "iphone-air-2026-12-09",
           ),
         },
         {
@@ -230,7 +215,6 @@ export const projects = [
             "Ripple — Writing Interface Preview",
             "Awy Write a Ripple composer on iPhone Air with empty Title and Body fields, a 500-word limit, media controls and an optional External link field; interface preview only",
             "Expression",
-            "iphone-air-2026-12-10",
           ),
         },
       ].map((slide) => attachSurfaceMedia(slide)),

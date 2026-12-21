@@ -20,20 +20,30 @@ describe("Awy product media contract", () => {
   });
   it("provides authentic, correctly sized previews with responsive assets", () => {
     for (const slide of getProjectById("awy").showcase.slides) {
-      const shot = getSlideStoryImage(slide);
-      expect(shot.src).toMatch(
-        /iphone-air-\d{4}-\d{2}(?:-\d{2})?\/[a-z]+-840\.webp$/,
-      );
-      expect(shot).toMatchObject({ width: 840, height: 1824, preview: true });
-      expect(shot.demo).toBeUndefined();
-      expect(shot.label).toContain("iPhone Air development preview");
-      expect(shot.alt).toContain("iPhone Air");
-      for (const candidate of shot.srcSet.split(", ")) {
-        const [src, width] = candidate.split(" ");
-        expect(["420w", "840w"]).toContain(width);
-        expect(existsSync(join(process.cwd(), "public", src))).toBe(true);
+      const shots = new Set([
+        getSlideStoryImage(slide),
+        ...(slide.storyViews ?? []).map((view) => view.image),
+      ]);
+      for (const shot of shots) {
+        expect(shot.src).toMatch(
+          /iphone-air-official-\d{4}-\d{2}-\d{2}\/[a-z]+-840\.webp$/,
+        );
+        expect(shot).toMatchObject({
+          width: 840,
+          height: 1754,
+          presentation: "device",
+          preview: true,
+        });
+        expect(shot.demo).toBeUndefined();
+        expect(shot.label).toContain("iPhone Air development preview");
+        expect(shot.alt).toContain("iPhone Air");
+        for (const candidate of shot.srcSet.split(", ")) {
+          const [src, width] = candidate.split(" ");
+          expect(["420w", "840w"]).toContain(width);
+          expect(existsSync(join(process.cwd(), "public", src))).toBe(true);
+        }
       }
-      expect(getSlideHeroImage(slide)).toBe(shot);
+      expect(getSlideHeroImage(slide)).toBe(getSlideStoryImage(slide));
     }
   });
   it("excludes unfinished features and edited demo screenshots", () => {

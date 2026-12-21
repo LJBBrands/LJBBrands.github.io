@@ -1,37 +1,23 @@
 import DevicePicker from "../DevicePicker";
 import FramedCapture from "../FramedCapture";
-import ProductMedia from "../ProductMedia";
 import { deviceChapters } from "../../data/awyWalkthrough";
 
 function WalkthroughImage({ view, label = view.label }) {
   const { screenshot, shape } = view;
 
+  const caption = screenshot.label.includes("Sample Data")
+    ? screenshot.label
+    : label;
+  const imageDescription =
+    shape === "air" ? `iPhone Air ${label}` : `${view.label} · ${label}`;
+
   return (
     <div className={`walkthrough-image walkthrough-image--${shape}`}>
-      {shape === "air" ? (
-        <>
-          <a
-            className="walkthrough-image__link"
-            href={screenshot.src}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`View iPhone Air ${label} at full size in a new tab`}
-          >
-            <ProductMedia screenshot={screenshot} size="hero" />
-          </a>
-          <p className="device-caption">
-            {screenshot.label.includes("Sample Data")
-              ? screenshot.label
-              : label}
-          </p>
-        </>
-      ) : (
-        <FramedCapture
-          screenshot={screenshot}
-          caption={label}
-          fullImageLabel={`View ${view.label} · ${label} at full size in a new tab`}
-        />
-      )}
+      <FramedCapture
+        screenshot={screenshot}
+        caption={caption}
+        fullImageLabel={`View ${imageDescription} at full size in a new tab`}
+      />
     </div>
   );
 }
