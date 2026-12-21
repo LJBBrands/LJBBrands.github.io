@@ -1085,6 +1085,7 @@ summary::-webkit-details-marker {
 }
 
 .device-chapter {
+  --device-stage-gap: clamp(0.9rem, 3vw, 2.5rem);
   padding-block: clamp(3rem, 7vw, 6rem);
   border-bottom: 1px solid var(--site-border);
 }
@@ -1094,6 +1095,8 @@ summary::-webkit-details-marker {
 }
 
 .device-chapter--iphone-duo {
+  --duo-cover-width: 260px;
+  --duo-inside-width: 565px;
   background: #0f1020;
 }
 
@@ -1118,7 +1121,7 @@ summary::-webkit-details-marker {
   display: grid;
   justify-content: center;
   align-items: start;
-  gap: clamp(0.9rem, 3vw, 2.5rem);
+  gap: var(--device-stage-gap);
 }
 
 .device-chapter__stage--iphone-air {
@@ -1134,7 +1137,9 @@ summary::-webkit-details-marker {
 }
 
 .device-chapter__stage--duo {
-  grid-template-columns: minmax(0, 260px) minmax(0, 565px);
+  grid-template-columns:
+    minmax(0, var(--duo-cover-width))
+    minmax(0, var(--duo-inside-width));
   align-items: end;
 }
 
@@ -1228,6 +1233,16 @@ summary::-webkit-details-marker {
   align-items: start;
   gap: clamp(1rem, 4vw, 2.5rem);
   margin-top: 2rem;
+}
+
+.device-chapter--iphone-duo
+  .device-chapter__gallery
+  > .walkthrough-image--landscape {
+  grid-column: 1 / -1;
+  max-width: min(
+    var(--duo-inside-width),
+    calc(100% - var(--duo-cover-width) - var(--device-stage-gap))
+  );
 }
 
 .device-chapter__gallery .walkthrough-image--air {
@@ -1327,6 +1342,12 @@ summary::-webkit-details-marker {
 
   .device-chapter__stage--duo .walkthrough-image--portrait {
     max-width: 170px;
+  }
+
+  .device-chapter--iphone-duo
+    .device-chapter__gallery
+    > .walkthrough-image--landscape {
+    max-width: 100%;
   }
 
   .device-chapter__stage--apple-watch {

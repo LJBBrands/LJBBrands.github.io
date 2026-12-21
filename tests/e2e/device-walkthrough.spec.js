@@ -111,6 +111,24 @@ test("Challenges, Lounges, and Events comparisons are visible in the Duo scroll"
         (el) => el.getBoundingClientRect().top + window.scrollY,
       ),
     ).toBeGreaterThan(lastBottom);
+    await chapter
+      .getByLabel("More iPhone Duo screens", { exact: true })
+      .press("Enter");
+    const otherInsideScreen = chapter
+      .getByRole("region", { name: "Home screen comparison" })
+      .locator('img[src$="home-inside-1280.webp"]');
+    const reference = await otherInsideScreen.boundingBox();
+    let previousBottom = Number.NEGATIVE_INFINITY;
+    for (const asset of ["studio", "studio-colors"]) {
+      const studioImage = chapter.locator(
+        `img[src$="/${asset}-inside-1280.webp"]`,
+      );
+      await expect(studioImage).toBeVisible();
+      const studio = await studioImage.boundingBox();
+      expect(studio.width).toBeCloseTo(reference.width, 0);
+      expect(studio.y).toBeGreaterThan(previousBottom);
+      previousBottom = studio.y + studio.height;
+    }
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
@@ -122,7 +140,7 @@ test("every existing capture is available from its device chapter", async ({
 }) => {
   await page.goto("/");
   const counts = {
-    "iPhone Air": [2, 10],
+    "iPhone Air": [2, 9],
     "iPhone Duo": [6, 14],
     "iPad Pro": [1, 4],
     "Apple Watch": [4, 4],

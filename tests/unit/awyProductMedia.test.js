@@ -26,7 +26,7 @@ describe("Awy product media contract", () => {
       ]);
       for (const shot of shots) {
         expect(shot.src).toMatch(
-          /iphone-air-official-\d{4}-\d{2}-\d{2}\/[a-z]+-840\.webp$/,
+          /iphone-air-(?:official|matching-theme)-\d{4}-\d{2}-\d{2}\/[a-z]+-840\.webp$/,
         );
         expect(shot).toMatchObject({
           width: 840,

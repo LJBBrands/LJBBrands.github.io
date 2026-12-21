@@ -5,7 +5,7 @@ import { watchViews } from "./awyWatchMedia";
 import { getProjectById } from "./projects";
 
 const slides = getProjectById("awy").showcase.slides;
-const airViews = ["home", "community", "private-connection", "canvas", "ripple"]
+const airViews = ["home", "community", "private-connection", "ripple"]
   .map((id) => slides.find((slide) => slide.id === id))
   .flatMap((slide) =>
     slide.storyViews

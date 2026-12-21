@@ -4,8 +4,13 @@ import { contactMailto } from "./contact";
 const projectAsset = (projectId, fileName) =>
   `${import.meta.env.BASE_URL}projects/${projectId}/${fileName}`;
 
-const airShot = (name, label, alt, group) => {
-  const directory = "iphone-air-official-2026-12-21";
+const airShot = (
+  name,
+  label,
+  alt,
+  group,
+  directory = "iphone-air-matching-theme-2026-12-21",
+) => {
   const base = projectAsset("awy", `${directory}/${name}`);
   return {
     src: `${base}-840.webp`,
@@ -26,6 +31,7 @@ const spacesOverview = airShot(
   "Spaces — Find Your Community",
   "Awy Spaces on iPhone Air with Live on Awy and cards for Lounges, Ripple, Challenges, and Events",
   "Community",
+  "iphone-air-official-2026-12-21",
 );
 
 const homeOverview = airShot(
@@ -33,6 +39,7 @@ const homeOverview = airShot(
   "Home — Your Space",
   "Awy Home (Your Space) on iPhone Air with Profile, Connections, Statistics, Profile Studio, Notification Hub, and New Canvas Post",
   "Home",
+  "iphone-air-official-2026-12-21",
 );
 
 /*
@@ -93,7 +100,7 @@ export const projects = [
               image: airShot(
                 "lounges",
                 "Lounges — Find Your Community",
-                "Awy Lounges on iPhone Air with Search, category and Create controls, joined Support Lounge and Local Hangout cards, and Featured by Awy",
+                "Awy Lounges on iPhone Air with Search and filters, joined Support Lounge and Local Hangout cards, and a Create Lounge button",
                 "Community",
               ),
             },
@@ -101,14 +108,13 @@ export const projects = [
               id: "events",
               label: "Events",
               title: "Find Your People. Discover Your Corner.",
-              description:
-                "A look at Awy’s Events design, with places to explore, upcoming gatherings and a local area selector.",
+              description: "Explore upcoming Events by area.",
               detail:
-                "Design Preview · Sample Data. Places, people and events shown are fictional.",
+                "Development preview of the Events overview with no events listed.",
               image: airShot(
                 "events",
-                "Events — Design Preview · Sample Data",
-                "Awy Events on iPhone Air, labeled Design Preview · Sample Data, with fictional Harbor Quarter places, Juniper Studio, The Lantern Room and a photo-walk event",
+                "Events",
+                "Awy Events on iPhone Air with an Explore by Area search, an empty event list and a Create Event button",
                 "Community",
               ),
             },
@@ -116,14 +122,13 @@ export const projects = [
               id: "challenges",
               label: "Challenges",
               title: "Little Discoveries. More You.",
-              description:
-                "A look at Awy’s Challenges design, with a personal journey and prompts for creating, connecting, learning and unplugging.",
+              description: "Browse the Learn challenges and see your progress.",
               detail:
-                "Design Preview · Sample Data. Progress and participation shown are fictional.",
+                "Development preview showing Your Progress and the Learn category.",
               image: airShot(
                 "challenges",
-                "Challenges — Design Preview · Sample Data",
-                "Awy Challenges on iPhone Air, labeled Design Preview · Sample Data, showing My Journey sample progress and Create, Connect, Learn and Unplug categories",
+                "Challenges",
+                "Awy Challenges on iPhone Air with Your Progress, the Learn category, and the First Ripple and A Canvas Thought challenges",
                 "Community",
               ),
             },
@@ -165,7 +170,7 @@ export const projects = [
               image: airShot(
                 "backdrop",
                 "Profile Studio — Backdrop Gallery",
-                "Awy Profile Studio Backdrop tab on iPhone Air with rectangular theme previews including Galaxy Aurora, Nebula Violet and Orbit Blue; ordinary themes and customization labeled free, with no purchase or theme save demonstrated",
+                "Awy Profile Studio Backdrop tab on iPhone Air with Galaxy Aurora selected and theme previews including Nebula Violet, Orbit Blue, Solar Flare Orange and Alien Green",
                 "Home",
               ),
             },
@@ -185,7 +190,7 @@ export const projects = [
           image: airShot(
             "strings",
             "Strings — Recent Conversations",
-            "Awy Strings on iPhone Air with a pending messaging request, search and filter controls, and New String button",
+            "Awy Strings on iPhone Air showing No Active Strings, with search, filters, and a New String button",
             "Private Connection",
           ),
         },
@@ -201,6 +206,7 @@ export const projects = [
             "Canvas — Your Expression Space",
             "Awy Home and Canvas on iPhone Air with the Express Yourself composer, media controls and an existing post; historical reactions labeled read-only",
             "Canvas",
+            "iphone-air-official-2026-12-21",
           ),
         },
         {
