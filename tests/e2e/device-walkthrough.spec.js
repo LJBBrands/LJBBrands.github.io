@@ -49,7 +49,7 @@ test("scrolling through the four device sections updates the sticky navigation",
   ).toHaveAttribute("aria-current", "location");
 });
 
-test("Challenges, Lounges, and Events comparisons are visible in the Duo scroll", async ({
+test("all refreshed Duo pairs and Studio views are visible in the scroll", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -60,13 +60,15 @@ test("Challenges, Lounges, and Events comparisons are visible in the Duo scroll"
       name: "iPhone Duo",
       exact: true,
     });
-    const extra = chapter.locator("details");
-    await expect(extra).not.toHaveAttribute("open");
+    await expect(chapter.locator("details")).toHaveCount(0);
     let lastBottom = 0;
     for (const [label, asset] of [
-      ["Challenges", "challenges"],
+      ["Home", "home"],
+      ["Spaces", "spaces"],
+      ["Strings", "strings"],
       ["Lounges", "lounges"],
       ["Events", "events"],
+      ["Challenges", "challenges"],
     ]) {
       const pair = chapter.getByRole("region", {
         name: `${label} screen comparison`,
@@ -78,7 +80,7 @@ test("Challenges, Lounges, and Events comparisons are visible in the Duo scroll"
         [inside, "Inside Screen", "inside-1280"],
       ]) {
         const path = new RegExp(
-          `iphone-duo-official-2026-12-21/${asset}-${size}\\.webp$`,
+          `iphone-duo-official-2026-12-26/${asset}-${size}\\.webp$`,
         );
         await expect(image).toHaveAttribute("src", path);
         await image.scrollIntoViewIfNeeded();
@@ -107,27 +109,24 @@ test("Challenges, Lounges, and Events comparisons are visible in the Duo scroll"
       expect(top).toBeGreaterThanOrEqual(lastBottom);
       lastBottom = bottom;
     }
-    expect(
-      await extra.evaluate(
-        (el) => el.getBoundingClientRect().top + window.scrollY,
-      ),
-    ).toBeGreaterThan(lastBottom);
-    await chapter
-      .getByLabel("More iPhone Duo screens", { exact: true })
-      .press("Enter");
-    const { homeWidth, studio, colors } = await chapter.evaluate((section) => {
-      const bounds = (name) =>
-        section
-          .querySelector(`img[src$="/${name}-inside-1280.webp"]`)
-          .getBoundingClientRect();
+    const { homeWidth, profile, studio, colors } = await chapter.evaluate(
+      (section) => {
+        const bounds = (name) =>
+          section
+            .querySelector(`img[src$="/${name}-inside-1280.webp"]`)
+            .getBoundingClientRect();
 
-      return {
-        homeWidth: bounds("home").width,
-        studio: bounds("studio").toJSON(),
-        colors: bounds("studio-colors").toJSON(),
-      };
-    });
+        return {
+          homeWidth: bounds("home").width,
+          profile: bounds("studio-profile").toJSON(),
+          studio: bounds("studio").toJSON(),
+          colors: bounds("studio-colors").toJSON(),
+        };
+      },
+    );
     expect(homeWidth).toBeGreaterThan(0);
+    expect(profile.width).toBeCloseTo(homeWidth, 0);
+    expect(studio.top).toBeGreaterThan(profile.bottom);
     expect(studio.width).toBeCloseTo(homeWidth, 0);
     expect(colors.width).toBeCloseTo(homeWidth, 0);
     expect(colors.top).toBeGreaterThan(studio.bottom);
@@ -143,7 +142,7 @@ test("every existing capture is available from its device chapter", async ({
   await page.goto("/");
   const counts = {
     "iPhone Air": [2, 9],
-    "iPhone Duo": [6, 14],
+    "iPhone Duo": [15, 15],
     "iPad Pro": [1, 4],
     "Apple Watch": [4, 4],
   };

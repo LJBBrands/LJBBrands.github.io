@@ -16,8 +16,15 @@ const airViews = ["home", "community", "private-connection", "ripple"]
       : [{ label: slide.eyebrow, screenshot: getSlideStoryImage(slide) }],
   );
 
+const duoHome = duoFeatures.find((feature) => feature.id === "home");
 const duoSpaces = duoFeatures.find((feature) => feature.id === "spaces");
-const duoFeaturedViews = ["challenges", "lounges", "events"].map((id) =>
+const duoStrings = duoFeatures.find((feature) => feature.id === "strings");
+const duoOverview = [duoHome, duoSpaces, duoStrings].map((feature) => ({
+  ...feature.views[0],
+  label: feature.label,
+  description: feature.description,
+}));
+const duoCommunity = ["lounges", "events", "challenges"].map((id) =>
   duoSpaces.views.find((view) => view.id === id),
 );
 
@@ -28,16 +35,6 @@ function duoScreens(view, label) {
     screenshot,
   }));
 }
-const duoViews = duoFeatures.flatMap((feature) =>
-  feature.views
-    .filter((view) => !duoFeaturedViews.includes(view))
-    .map((view) => {
-      const label = view.id === "overview" ? feature.label : view.label;
-      const screens = duoScreens(view, label);
-      return screens.length === 1 ? screens[0] : { label, screens };
-    }),
-);
-
 const airFeatured = ["Home", "Spaces"].map((label) =>
   airViews.find((view) => view.label === label),
 );
@@ -59,13 +56,15 @@ export const deviceChapters = [
     name: "iPhone Duo",
     headline: "Open up to a wider view.",
     summary:
-      "See how Challenges, Lounges, and Events adapt from the cover screen to the inside screen.",
-    comparisons: duoFeaturedViews.map((view) => ({
+      "Explore Awy on the cover display, then open up to the wider layout.",
+    comparisons: [...duoOverview, ...duoCommunity].map((view) => ({
       label: view.label,
       description: view.description,
       screens: duoScreens(view, view.label),
     })),
-    more: duoViews,
+    studio: duoHome.views
+      .filter((view) => view.id !== "overview")
+      .map((view) => duoScreens(view, view.label)[0]),
   },
   {
     id: "ipad-pro",

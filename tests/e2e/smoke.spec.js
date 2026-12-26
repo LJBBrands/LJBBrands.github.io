@@ -119,21 +119,18 @@ test.describe("mobile menu", () => {
   test("restores page scroll after the menu closes", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
     await page
       .locator("#projects")
       .evaluate((section) => section.scrollIntoView());
     const before = await page.evaluate(() => window.scrollY);
     expect(before).toBeGreaterThan(50);
 
-    await page
-      .getByRole("button", { name: "Open menu" })
-      .click({ force: true });
+    await page.getByRole("button", { name: "Open menu" }).click();
     await expect(
       page.getByRole("navigation", { name: "Mobile" }),
     ).toBeVisible();
-    await page
-      .getByRole("button", { name: "Close menu" })
-      .click({ force: true });
+    await page.getByRole("button", { name: "Close menu" }).click();
 
     await page.waitForFunction(
       (expected) => Math.abs(window.scrollY - expected) < 2,
