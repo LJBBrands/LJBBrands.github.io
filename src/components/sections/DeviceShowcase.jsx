@@ -52,7 +52,16 @@ export default function DeviceShowcase() {
     <div className="device-walkthrough">
       <DevicePicker />
       {deviceChapters.map(
-        ({ id, name, headline, summary, featured, comparisons, more }) => (
+        ({
+          id,
+          name,
+          headline,
+          summary,
+          featured,
+          comparisons,
+          studio,
+          more,
+        }) => (
           <section
             className={`device-chapter device-chapter--${id}`}
             id={id}
@@ -79,6 +88,23 @@ export default function DeviceShowcase() {
               {comparisons?.map((view) => (
                 <ScreenComparison key={view.label} view={view} featured />
               ))}
+              {studio && (
+                <section
+                  className="device-chapter__studio"
+                  aria-labelledby="duo-studio-heading"
+                >
+                  <div className="device-chapter__studio-intro">
+                    <h4 id="duo-studio-heading">Profile Studio</h4>
+                    <p>
+                      Explore your identity, backdrop, and colors in Appearance
+                      Preview.
+                    </p>
+                  </div>
+                  {studio.map((view) => (
+                    <WalkthroughImage key={view.screenshot.src} view={view} />
+                  ))}
+                </section>
+              )}
               {more?.length > 0 && (
                 <details className="device-chapter__more">
                   <summary aria-label={`More ${name} screens`}>
