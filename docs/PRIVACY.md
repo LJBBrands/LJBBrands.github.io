@@ -29,3 +29,7 @@ The December 27 website audit explicitly requests analytics setup, but the provi
 `/privacy/` and `/terms/` are existing Awy-oriented pages. Replacing or publishing new legal policy is human-only. Agents may fix contact email consistency and broken links; they may not invent policy language.
 
 The website footer and inquiry form link to the existing `/privacy/` and `/terms/` pages, using the confirmed LJB Media Entertainment attribution. The new website-only policy drafts are preserved under `docs/drafts/` and excluded from the built public website while retention and jurisdiction facts remain unconfirmed. Their incomplete editorial notes must not be presented as finalized public policy. The owner approved publication of the completed website release; this does not supply missing legal facts or activate analytics. See `WEBSITE-POLICY-REVIEW-2026-12-27.md`.
+
+## Owner-confirmed publication follow-up
+
+The owner supplied Florida, United States, and waitlist retention until spring 2027 and approved the full website publication. The website-specific policies are published at `/website-privacy/` and `/website-terms/`, replacing the earlier draft-only status above. Existing app policy versions remain separate. Spring 2027 is a retention period, not a release date. No exact deletion day or automated purge was configured; Formspree/inbox cleanup remains an operator task. Inquiry/update retention beyond the waitlist was not specified. Analytics remains inactive.

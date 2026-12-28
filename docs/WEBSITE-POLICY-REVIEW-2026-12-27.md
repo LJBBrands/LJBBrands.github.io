@@ -1,5 +1,7 @@
 # Website policy review — December 27, 2026
 
+> Publication follow-up: the owner confirmed Florida, United States, and waitlist retention until spring 2027, then authorized publication. Website-only policies are now in `public/website-privacy/` and `public/website-terms/`, linked from the footer and form and included in the sitemap. This supersedes the earlier draft-location and missing-facts notes below. App policy versions remain unchanged. No exact deletion day, automatic cleanup, general inquiry retention period, governing-law clause, analytics setup or legal-compliance certification is implied.
+
 The new website-only documents are **drafts** under `docs/drafts/website-privacy/` and `docs/drafts/website-terms/`, excluded from the built website. The current public `/privacy/` and `/terms/` links remain in the release. They describe the website separately from the app. The app policy versions at `/privacy/` (August 26, 2026) and `/terms/` (September 5, 2026), their substantive provisions and account-acceptance requirements are unchanged. Owner/company attributions have been corrected to the owner-confirmed branding. No legal document has been published by this work.
 
 The website drafts reflect the verified form fields, optional email consent, hosting and submission providers, development status, separate app policies, and the absence of analytics/tracking on normal visits. They do not invent a data-retention duration, jurisdiction, arbitration clause, liability limit, or beta-access commitment.

@@ -1,5 +1,7 @@
 # Awy website readiness audit — December 27, 2026
 
+> Publication follow-up: the owner confirmed Florida, United States, and waitlist retention until spring 2027, then authorized publication. Website-only policies are now in `public/website-privacy/` and `public/website-terms/`, linked from the footer and form and included in the sitemap. This supersedes the earlier draft-location and missing-facts notes below. App policy versions remain unchanged. No exact deletion day, automatic cleanup, general inquiry retention period, governing-law clause, analytics setup or legal-compliance certification is implied.
+
 This is the audit record preceding the owner-approved website release. The final release keeps the existing public Privacy/Terms links, preserves the unfinished website-only policy drafts under `docs/drafts/`, and does not activate analytics. See `RELEASE-APPROVED-WEBSITE.md` for the approved release contents and verification scope. Existing iOS/backend work is outside this website release.
 
 ## Requested checklist

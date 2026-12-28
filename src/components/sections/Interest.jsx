@@ -132,7 +132,7 @@ export default function Interest() {
               account, reserve a beta place, or provide immediate access.
             </p>
             <a
-              href="/privacy/"
+              href="/website-privacy/"
               className="mt-3 inline-flex min-h-[44px] items-center text-sm underline underline-offset-4"
             >
               Privacy Policy

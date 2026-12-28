@@ -18,8 +18,8 @@ export default function SiteFooter() {
           >
             {primaryContact.email}
           </a>
-          <a href="/privacy/">Privacy Policy</a>
-          <a href="/terms/">Terms & Conditions</a>
+          <a href="/website-privacy/">Privacy Policy</a>
+          <a href="/website-terms/">Terms & Conditions</a>
         </nav>
       </div>
     </footer>
