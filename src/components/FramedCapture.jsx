@@ -17,6 +17,7 @@ export default function FramedCapture({
       width={screenshot.width}
       height={screenshot.height}
       loading={priority ? "eager" : "lazy"}
+      fetchpriority={priority ? "high" : undefined}
       decoding="async"
       draggable={false}
       onError={markFailed}

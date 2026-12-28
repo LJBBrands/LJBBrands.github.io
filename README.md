@@ -1,6 +1,6 @@
-# LJB Media Group
+# LJB Media Entertainment
 
-Public **Awy** consumer product website, attributed to **LJB Media Group**.
+Public **Awy** consumer product website, attributed to **LJB Media Entertainment**.
 
 **Awy is the sole public product on this site.** Retired standalone apps are excluded from the homepage and bundled assets. Do not announce planned bot features until they are approved for publication. ProductStory is the current primary product presentation. The Formspree waitlist is live.
 

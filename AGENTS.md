@@ -1,4 +1,4 @@
-# LJB Media Group Website
+# LJB Media Entertainment Website
 
 These instructions apply to the entire repository.
 
@@ -6,11 +6,11 @@ These instructions apply to the entire repository.
 
 Preserve and evolve the existing website. Do not rebuild it, replace the stack, or begin **Website 2.0** unless a human explicitly requests that work.
 
-This is the public **Awy** consumer product website, attributed to **LJB Media Group**.
+This is the public **Awy** consumer product website, attributed to **LJB Media Entertainment**.
 
 ## Brand
 
-- The public parent brand is **LJB Media Group**. It is not a filed LLC; do not append “LLC” or represent it as a registered entity.
+- The public parent brand is **LJB Media Entertainment**. Do not append “LLC” or another legal suffix, or claim registration, without owner confirmation.
 - The only product presented on this site is **Awy**.
 - Do not add **Arclia**, **Arbor**, or any unshipped product to public UI, metadata, or navigation until copy and assets are approved.
 - Do not use the internal codenames **Atlas** or **Project Atlas** in public-facing UI, navigation, metadata, alt text, status labels, or customer-facing copy.

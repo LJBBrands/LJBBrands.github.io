@@ -40,7 +40,7 @@ export default function DeviceFrame({
             width={screenshot?.width ?? 706}
             height={screenshot?.height ?? 1536}
             loading={priority ? "eager" : "lazy"}
-            fetchPriority={priority ? "high" : undefined}
+            fetchpriority={priority ? "high" : undefined}
             draggable={false}
             onError={markFailed}
           />

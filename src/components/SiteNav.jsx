@@ -88,7 +88,7 @@ export default function SiteNav({ theme }) {
           aria-label="Awy home"
         >
           <img
-            src={`${import.meta.env.BASE_URL}projects/awy/awy-app-icon-v3.webp`}
+            src={`${import.meta.env.BASE_URL}projects/awy/awy-app-icon-nav-64.webp`}
             alt=""
             width={32}
             height={32}

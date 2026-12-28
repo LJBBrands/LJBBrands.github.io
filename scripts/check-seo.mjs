@@ -1,7 +1,7 @@
 import { PUBLIC_EMAIL, readRepoFile, repoFileExists } from "./lib/repo.mjs";
 
 const REQUIRED_META = [
-  ["title", /<title>Awy[\s\S]*LJB Media Group[\s\S]*<\/title>/],
+  ["title", /<title>Awy[\s\S]*LJB Media Entertainment[\s\S]*<\/title>/],
   ["description", /name="description"/],
   ["canonical", /rel="canonical"/],
   ["og:title", /property="og:title"/],
@@ -37,6 +37,30 @@ export function checkSeoSources() {
   const errors = [];
   const html = readRepoFile("index.html");
   errors.push(...checkHtmlDocument(html, "index.html"));
+
+  const metaTags = html.match(/<meta\b[^>]*>/g) ?? [];
+  const imageFor = (attribute) =>
+    metaTags
+      .find((tag) => tag.includes(attribute))
+      ?.match(/content="([^"]+)"/)?.[1];
+  const ogImage = imageFor('property="og:image"');
+  const twitterImage = imageFor('name="twitter:image"');
+  if (!ogImage || ogImage !== twitterImage) {
+    errors.push("OG and X must reference the same share image");
+  }
+  if (ogImage) {
+    try {
+      const imageUrl = new URL(ogImage);
+      if (
+        imageUrl.origin !== "https://ljbbrands.github.io" ||
+        !repoFileExists(`public${imageUrl.pathname}`)
+      ) {
+        errors.push("the active share image must exist on the HTTPS site");
+      }
+    } catch {
+      errors.push("the active share image needs an absolute HTTPS URL");
+    }
+  }
 
   if (!repoFileExists("public/robots.txt")) {
     errors.push("missing public/robots.txt");

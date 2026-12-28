@@ -70,6 +70,23 @@ describe("autonomy foundation", () => {
     );
   });
 
+  it("flags modern credential formats without printing their values", () => {
+    for (const token of [
+      ["sk", "proj", "x".repeat(32)].join("-"),
+      "github_pat_" + "x".repeat(32),
+      "AIza" + "x".repeat(35),
+      "sb_secret_" + "x".repeat(32),
+      "Bearer " + "x".repeat(32),
+    ]) {
+      const findings = scanText(token, "dist/assets/app.js");
+      expect(findings).toHaveLength(1);
+      expect(findings[0]).not.toContain(token);
+    }
+    expect(
+      scanText("https://formspree.io/f/xoevalpq", "src/data/interest.js"),
+    ).toEqual([]);
+  });
+
   it("requires a main landmark and one h1 on static legal HTML", () => {
     const html =
       '<html lang="en"><head><title>Privacy</title></head><body><main><h1>Privacy</h1></main></body></html>';

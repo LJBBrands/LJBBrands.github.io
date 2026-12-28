@@ -10,14 +10,27 @@ import { scrollToSection } from "./utils/scrollToSection";
 
 export default function App() {
   useEffect(() => {
-    const hash = window.location.hash.replace("#", "");
-    if (!hash) return undefined;
-
-    const timer = window.setTimeout(() => {
-      scrollToSection(hash);
-    }, 50);
-
-    return () => window.clearTimeout(timer);
+    const previousDeviceLinks = {
+      "iphone-air": "top",
+      "iphone-duo": "top",
+      "ipad-pro": "studio",
+      "apple-watch": "get-involved",
+    };
+    let timer;
+    const followHash = () => {
+      const hash = window.location.hash.replace("#", "");
+      window.clearTimeout(timer);
+      if (!hash) return;
+      timer = window.setTimeout(() => {
+        scrollToSection(previousDeviceLinks[hash] ?? hash);
+      }, 50);
+    };
+    followHash();
+    window.addEventListener("hashchange", followHash);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("hashchange", followHash);
+    };
   }, []);
 
   return (

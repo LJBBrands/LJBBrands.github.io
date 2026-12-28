@@ -47,6 +47,8 @@ export default [
       ...reactHooks.configs.recommended.rules,
       ...jsxA11y.flatConfigs.recommended.rules,
       "react/prop-types": "off",
+      // React 18 forwards this native hint using its lowercase HTML spelling.
+      "react/no-unknown-property": ["error", { ignore: ["fetchpriority"] }],
       "no-unused-vars": [
         "error",
         {

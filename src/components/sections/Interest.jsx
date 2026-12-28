@@ -14,12 +14,45 @@ export default function Interest() {
   async function submitRequest(event) {
     event.preventDefault();
     const form = event.currentTarget;
-    if (status === "sending" || !form.reportValidity()) return;
-    const data = new FormData(form);
+    if (status === "sending") return;
+    for (const [field, limit] of [
+      ["name", 100],
+      ["email", 254],
+      ["organization", 120],
+      ["message", 600],
+    ]) {
+      const input = form.elements.namedItem(field);
+      if (!input) continue;
+      input.value = input.value.trim();
+      input.setCustomValidity(
+        input.value.length > limit
+          ? `Please use ${limit} characters or fewer.`
+          : "",
+      );
+    }
+    if (!form.reportValidity()) return;
+    if (form.elements.namedItem("_gotcha").value) {
+      setStatus("error");
+      return;
+    }
+    // Send only the existing, documented fields. User content stays plain text.
+    const data = new FormData();
+    for (const field of [
+      "name",
+      "email",
+      "organization",
+      "message",
+      "_gotcha",
+    ]) {
+      const input = form.elements.namedItem(field);
+      if (input) data.set(field, input.value);
+    }
     data.set("interest", intent);
     data.set("subject", option.subject);
-    data.set("updates_consent", data.get("updates") === "yes" ? "yes" : "no");
-    data.delete("updates");
+    data.set(
+      "updates_consent",
+      form.elements.namedItem("updates")?.checked ? "yes" : "no",
+    );
     setStatus("sending");
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000);
@@ -28,8 +61,13 @@ export default function Interest() {
         method: "POST",
         body: data,
         headers: { Accept: "application/json" },
+        credentials: "omit",
         signal: controller.signal,
       });
+      if (response.status === 429) {
+        setStatus("throttled");
+        return;
+      }
       if (!response.ok) throw new Error("Submission failed");
       form.reset();
       setStatus("success");
@@ -106,6 +144,7 @@ export default function Interest() {
             onChange={() => {
               if (status !== "sending") setStatus("idle");
             }}
+            onInput={(event) => event.target.setCustomValidity?.("")}
             aria-label={`${option.label} inquiry`}
             aria-describedby="signup-note"
             aria-busy={status === "sending"}
@@ -196,7 +235,7 @@ export default function Interest() {
                 disabled={status === "sending"}
                 className="story-cta mt-6"
               >
-                {status === "sending" ? "Sending…" : "Submit Request"}
+                {status === "sending" ? "Sending…" : option.buttonLabel}
               </button>
             </fieldset>
             <div role="status" aria-live="polite">
@@ -212,13 +251,14 @@ export default function Interest() {
                 </p>
               )}
             </div>
-            {status === "error" && (
+            {(status === "error" || status === "throttled") && (
               <p
                 role="alert"
                 className="mt-5 rounded-xl border border-white/20 p-4 text-sm leading-6"
               >
-                We couldn’t confirm your submission. Your details are still
-                here. Please try again, or email{" "}
+                {status === "throttled"
+                  ? "Too many requests. Please wait a moment before trying again. Your details are still here. You can also email "
+                  : "We couldn’t confirm your submission. Your details are still here. Please try again, or email "}
                 <a className="underline" href={`mailto:${PUBLIC_EMAIL}`}>
                   {PUBLIC_EMAIL}
                 </a>

@@ -26,7 +26,7 @@ describe("Awy product media contract", () => {
       ]);
       for (const shot of shots) {
         expect(shot.src).toMatch(
-          /iphone-air-(?:official|matching-theme)-\d{4}-\d{2}-\d{2}\/[a-z]+-840\.webp$/,
+          /iphone-air-official-2026-12-26\/[a-z-]+-840\.webp$/,
         );
         expect(shot).toMatchObject({
           width: 840,
@@ -39,7 +39,7 @@ describe("Awy product media contract", () => {
         expect(shot.alt).toContain("iPhone Air");
         for (const candidate of shot.srcSet.split(", ")) {
           const [src, width] = candidate.split(" ");
-          expect(["420w", "840w"]).toContain(width);
+          expect(["210w", "420w", "560w", "840w"]).toContain(width);
           expect(existsSync(join(process.cwd(), "public", src))).toBe(true);
         }
       }

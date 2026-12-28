@@ -9,7 +9,7 @@ export default function SiteFooter() {
       <div className="site-width site-end__inner">
         <div>
           <p className="site-end__brand">{brandLine}</p>
-          <p>By LJB Media Group · © {year}</p>
+          <p>By LJB Media Entertainment · © {year}</p>
         </div>
         <nav aria-label="Footer">
           <a
@@ -18,8 +18,8 @@ export default function SiteFooter() {
           >
             {primaryContact.email}
           </a>
-          <a href="/privacy/">Privacy</a>
-          <a href="/terms/">Terms</a>
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/terms/">Terms & Conditions</a>
         </nav>
       </div>
     </footer>

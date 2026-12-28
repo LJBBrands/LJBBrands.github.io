@@ -19,9 +19,22 @@ const SOURCE_EXTENSIONS = [
 ];
 
 const SECRET_PATTERNS = [
-  { name: "OpenAI secret key", regex: /sk-[A-Za-z0-9]{20,}/g },
-  { name: "GitHub token", regex: /ghp_[A-Za-z0-9]{20,}/g },
-  { name: "AWS access key", regex: /AKIA[0-9A-Z]{16}/g },
+  {
+    name: "OpenAI secret key",
+    regex: /sk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{20,}/g,
+  },
+  {
+    name: "GitHub token",
+    regex: /(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]{20,}/g,
+  },
+  { name: "AWS access key", regex: /(?:AKIA|ASIA)[0-9A-Z]{16}/g },
+  { name: "Google API key", regex: /AIza[0-9A-Za-z_-]{35}/g },
+  {
+    name: "Stripe secret key",
+    regex: /(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{16,}/g,
+  },
+  { name: "Supabase secret key", regex: /sb_secret_[A-Za-z0-9_-]{16,}/g },
+  { name: "Bearer credential", regex: /Bearer\s+[A-Za-z0-9_.-]{20,}/g },
   {
     name: "Private key block",
     regex: /BEGIN (RSA |OPENSSH |EC )?PRIVATE KEY/g,
@@ -109,8 +122,14 @@ export function scanRepository() {
   return files.flatMap((file) => scanText(readRepoFile(file), file));
 }
 
+export function scanBuiltAssets() {
+  return walkFiles("dist", SECRET_SCAN_EXTENSIONS).flatMap((file) =>
+    scanText(readRepoFile(file), file),
+  );
+}
+
 function main() {
-  const findings = scanRepository();
+  const findings = [...scanRepository(), ...scanBuiltAssets()];
   if (findings.length > 0) {
     for (const finding of findings) console.error(`secrets: ${finding}`);
     process.exit(1);
