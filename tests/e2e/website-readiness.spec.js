@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { FORMSPREE_ENDPOINT } from "../../src/data/interest.js";
 import { PUBLIC_EMAIL } from "../../src/data/contact.js";
 
-test("published legal links remain current while unfinished website policy drafts stay out of the release", async ({
+test("website policies cover confirmed operator and waitlist facts while app policies stay separate", async ({
   page,
 }) => {
   await page.goto("/");
@@ -10,22 +10,35 @@ test("published legal links remain current while unfinished website policy draft
     .getByRole("navigation", { name: "Footer" })
     .getByRole("link", { name: "Privacy Policy" })
     .click();
-  await expect(page).toHaveURL(/\/privacy\/$/);
+  await expect(page).toHaveURL(/\/website-privacy\/$/);
   await expect(page.locator("h1")).toHaveText("Privacy Policy");
-  await expect(page.getByText("Last updated: August 26, 2026")).toBeVisible();
+  await expect(page.locator("main")).toContainText("Florida, United States");
+  await expect(page.locator("main")).toContainText(
+    "retained until spring 2027",
+  );
   await expect(page.locator("main")).not.toContainText(
     "Draft for Owner Review",
   );
+  await page
+    .getByRole("link", { name: "Awy App Privacy Policy" })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/privacy\/$/);
+  await expect(page.getByText("Last updated: August 26, 2026")).toBeVisible();
   await page.goto("/");
   await page
     .getByRole("navigation", { name: "Footer" })
     .getByRole("link", { name: "Terms & Conditions" })
     .click();
-  await expect(page).toHaveURL(/\/terms\/$/);
-  await expect(page.locator("h1")).toHaveText("Terms of Service");
+  await expect(page).toHaveURL(/\/website-terms\/$/);
+  await expect(page.locator("h1")).toHaveText("Terms & Conditions");
+  await expect(page.locator("main")).toContainText("Florida, United States");
   await expect(page.locator("main")).not.toContainText(
     "Draft for Owner Review",
   );
+  await expect(
+    page.getByRole("link", { name: "Awy App Terms of Service" }).first(),
+  ).toHaveAttribute("href", "/terms/");
 });
 
 test("a normal visit sends no third-party requests and sets no tracking storage", async ({

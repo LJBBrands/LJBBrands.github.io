@@ -9,11 +9,11 @@ The owner explicitly approved publishing the complete finished website update an
 - LJB Media Entertainment attribution throughout active copy, metadata, legal-page attributions and the immutable Air/Duo share card.
 - Locally hosted Sora, correctly sized WebP variants, image preloads/priority, accessible navigation, consistent inquiry CTAs and validated form behavior.
 - Expanded source/bundle credential checks and current OG/X image checks; patched development dependencies with zero known audit findings at release verification.
-- Existing canonical Privacy and Terms pages remain linked, retaining their app policy dates and updating only company attribution.
+- Website-specific Privacy and Terms pages cover verified form/hosting behavior and owner-confirmed Florida location and spring 2027 waitlist retention. App policies remain separate with unchanged acceptance dates.
 
 ## Intentionally incomplete setup is excluded
 
-The new website-only policy texts still require the operator's state/country and an actual retention/deletion policy. They are preserved under `docs/drafts/`, not copied into `dist/`, and no unfinished policy or review note is presented on the public site. They remain documented for completion rather than being filled with invented legal facts.
+The owner supplied Florida and waitlist retention until spring 2027 during the release. The website policies now state those facts and are linked from the form/footer and sitemap. No exact deletion day, automated cleanup, general inquiry retention period or governing-law clause is invented. Formspree and inbox cleanup must be performed by the operator; the provider archive visibility limit is not deletion. Spring 2027 is not an app launch promise.
 
 No analytics account/provider identifier has been supplied, so the release does not activate analytics or present a nonfunctional cookie banner. These remain open checklist items; this release is not a claim of complete legal/privacy compliance.
 
@@ -23,7 +23,7 @@ The approved provider changes were saved and read back: email required, Name 1â€
 
 ## Release verification
 
-Before publication: doctor, CI, production build, static site checks, secret scan, zero-finding dependency audit and Safari desktop/mobile regressions. The built artifact is checked to exclude policy drafts and editorial placeholders.
+Before publication: doctor, CI, production build, static site checks, secret scan, zero-finding dependency audit and Safari desktop/mobile regressions. The built artifact is checked to exclude editorial placeholders.
 
 After publication: confirm the exact deployed commit/workflow, production HTML/asset references, current company/OG metadata, all seven images, mobile/desktop overflow, menus/CTAs, legal links, forms with mocked requests, and browser console/network errors. Save production screenshots and check results under the task's `outputs/website-release-approved/` directory. A successful build is not by itself evidence of a successful production update.
 
