@@ -42,7 +42,7 @@ function PreframedDevice({
             width={width}
             height={height}
             loading={priority ? "eager" : "lazy"}
-            fetchPriority={priority ? "high" : undefined}
+            fetchpriority={priority ? "high" : undefined}
             draggable={false}
             onError={markFailed}
           />

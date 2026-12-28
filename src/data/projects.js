@@ -9,12 +9,13 @@ const airShot = (
   label,
   alt,
   group,
-  directory = "iphone-air-matching-theme-2026-12-21",
+  directory = "iphone-air-official-2026-12-26",
 ) => {
   const base = projectAsset("awy", `${directory}/${name}`);
+  const widths = name === "home" ? [210, 420, 560, 840] : [420, 560, 840];
   return {
     src: `${base}-840.webp`,
-    srcSet: `${base}-420.webp 420w, ${base}-840.webp 840w`,
+    srcSet: widths.map((width) => `${base}-${width}.webp ${width}w`).join(", "),
     sizes: "(max-width: 535px) 45vw, 225px",
     label: `${label} · iPhone Air development preview`,
     alt,
@@ -31,7 +32,6 @@ const spacesOverview = airShot(
   "Spaces — Find Your Community",
   "Awy Spaces on iPhone Air with Live on Awy and cards for Lounges, Ripple, Challenges, and Events",
   "Community",
-  "iphone-air-official-2026-12-21",
 );
 
 const homeOverview = airShot(
@@ -39,13 +39,11 @@ const homeOverview = airShot(
   "Home — Your Space",
   "Awy Home (Your Space) on iPhone Air with Profile, Connections, Statistics, Profile Studio, Notification Hub, and New Canvas Post",
   "Home",
-  "iphone-air-official-2026-12-21",
 );
 
 /*
-  Public Awy set only. Continue excluding Membership, Moderator Tools,
-  unfinished billing, incomplete workflows, admin-heavy menus, and
-  empty/unfinished states from the public site.
+  Public Awy development previews only. Preserve authentic empty states;
+  do not add fabricated demo data or present unverified features as shipped.
 */
 
 export const projects = [
@@ -107,28 +105,28 @@ export const projects = [
             {
               id: "events",
               label: "Events",
-              title: "Find Your People. Discover Your Corner.",
+              title: "Make a Plan. Choose Who’s Part of It.",
               description: "Explore upcoming Events by area.",
               detail:
                 "Development preview of the Events overview with no events listed.",
               image: airShot(
                 "events",
                 "Events",
-                "Awy Events on iPhone Air with an Explore by Area search, an empty event list and a Create Event button",
+                "Awy Events on iPhone Air with Search Events, Coming Up selected in Explore by Area, and No Events in This View",
                 "Community",
               ),
             },
             {
               id: "challenges",
               label: "Challenges",
-              title: "Little Discoveries. More You.",
+              title: "Learn Awy, One Step at a Time.",
               description: "Browse the Learn challenges and see your progress.",
               detail:
                 "Development preview showing Your Progress and the Learn category.",
               image: airShot(
                 "challenges",
                 "Challenges",
-                "Awy Challenges on iPhone Air with Your Progress, the Learn category, and the First Ripple and A Canvas Thought challenges",
+                "Awy Challenges on iPhone Air with Search Challenges, Your Progress, the Learn category and Change Your App Theme",
                 "Community",
               ),
             },
@@ -170,7 +168,21 @@ export const projects = [
               image: airShot(
                 "backdrop",
                 "Profile Studio — Backdrop Gallery",
-                "Awy Profile Studio Backdrop tab on iPhone Air with Galaxy Aurora selected and theme previews including Nebula Violet, Orbit Blue, Solar Flare Orange and Alien Green",
+                "Awy Profile Studio Backdrop tab on iPhone Air with the Theme Gallery and previews including Theme-linked, Galaxy Aurora, Nebula Violet, Orbit Blue, Solar Flare Orange and Alien Green",
+                "Home",
+              ),
+            },
+            {
+              id: "colors",
+              label: "Colors",
+              title: "Color Your Space.",
+              description:
+                "Explore accent colors for your Profile in the Colors tab.",
+              detail: "Interface preview with the current accent retained.",
+              image: airShot(
+                "colors",
+                "Profile Studio — Colors",
+                "Awy Profile Studio Colors tab on iPhone Air with the Accent palette and Constellation Prism selected",
                 "Home",
               ),
             },
@@ -190,7 +202,7 @@ export const projects = [
           image: airShot(
             "strings",
             "Strings — Recent Conversations",
-            "Awy Strings on iPhone Air showing No Active Strings, with search, filters, and a New String button",
+            "Awy Strings on iPhone Air with Search Strings, the All filter, a Private String for the K B development account, and a New String button; no message body shown",
             "Private Connection",
           ),
         },
@@ -201,13 +213,7 @@ export const projects = [
           description:
             "Canvas gives personal expression its own area within Home, beneath the Notification Hub.",
           points: ["Your Canvas", "Personal expression", "A space of your own"],
-          image: airShot(
-            "canvas",
-            "Canvas — Your Expression Space",
-            "Awy Home and Canvas on iPhone Air with the Express Yourself composer, media controls and an existing post; historical reactions labeled read-only",
-            "Canvas",
-            "iphone-air-official-2026-12-21",
-          ),
+          image: homeOverview,
         },
         {
           id: "ripple",
@@ -218,10 +224,32 @@ export const projects = [
           points: ["Original writing", "Shared links", "Your ideas"],
           image: airShot(
             "ripple",
-            "Ripple — Writing Interface Preview",
-            "Awy Write a Ripple composer on iPhone Air with empty Title and Body fields, a 500-word limit, media controls and an optional External link field; interface preview only",
+            "Ripple — Latest",
+            "Awy Ripple on iPhone Air with Search Ripple, Ripples and Discovery tabs, the Latest filter, No Ripples Yet and a Write a Ripple button",
             "Expression",
           ),
+          storyViews: [
+            {
+              id: "overview",
+              label: "Ripple",
+              image: airShot(
+                "ripple",
+                "Ripple — Latest",
+                "Awy Ripple on iPhone Air with Search Ripple, Ripples and Discovery tabs, the Latest filter and No Ripples Yet",
+                "Expression",
+              ),
+            },
+            {
+              id: "composer",
+              label: "Write a Ripple",
+              image: airShot(
+                "ripple-composer",
+                "Ripple — Writing Interface Preview",
+                "Awy Write a Ripple composer on iPhone Air with empty Title and Body fields, media controls and an optional External Link field; interface preview only",
+                "Expression",
+              ),
+            },
+          ],
         },
       ].map((slide) => attachSurfaceMedia(slide)),
     },

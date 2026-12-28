@@ -22,10 +22,10 @@ If an investor inquiry form is added later, keep it to necessary professional co
 
 No analytics provider is configured in this repository. Adding one is a **human-only** operation: it needs a named tool, a data-retention note, and a consent/compliance decision before any script is shipped.
 
+The December 27 website audit explicitly requests analytics setup, but the provider/account is not yet identified. Do not describe analytics as active. Normal-visit browser checks found no third-party requests, cookies, local storage, or session storage after locally hosting Sora. The tracker-free site has no optional-cookie popup. Reassess consent for the actual analytics or CAPTCHA setup before enabling it. See `WEBSITE-ANALYTICS-AND-FORMS-2026-12-27.md` for the remaining setup and verification steps.
+
 ## Legal pages
 
 `/privacy/` and `/terms/` are existing Awy-oriented pages. Replacing or publishing new legal policy is human-only. Agents may fix contact email consistency and broken links; they may not invent policy language.
 
-## Repo hygiene
-
-Do not commit personal exports, CRM lists, investor correspondence, or filled intake spreadsheets.
+The website footer and inquiry form link to the existing `/privacy/` and `/terms/` pages, using the confirmed LJB Media Entertainment attribution. The new website-only policy drafts are preserved under `docs/drafts/` and excluded from the built public website while retention and jurisdiction facts remain unconfirmed. Their incomplete editorial notes must not be presented as finalized public policy. The owner approved publication of the completed website release; this does not supply missing legal facts or activate analytics. See `WEBSITE-POLICY-REVIEW-2026-12-27.md`.

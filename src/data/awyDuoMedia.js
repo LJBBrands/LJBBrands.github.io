@@ -1,7 +1,11 @@
 const capture = (name, screen, alt) => {
   const inside = screen === "inside";
   const widths = inside ? [640, 1280] : [440, 879];
-  const base = `${import.meta.env.BASE_URL}projects/awy/iphone-duo-official-2026-12-26/${name}`;
+  const folder =
+    name === "home-inside"
+      ? "iphone-duo-clean-2026-12-27"
+      : "iphone-duo-official-2026-12-26";
+  const base = `${import.meta.env.BASE_URL}projects/awy/${folder}/${name}`;
   return {
     src: `${base}-${widths[1]}.webp`,
     srcSet: widths.map((width) => `${base}-${width}.webp ${width}w`).join(", "),
